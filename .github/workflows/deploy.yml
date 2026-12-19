@@ -5,8 +5,10 @@
 #   FTP_PASSWORD
 name: Deploy to Hostinger
 on:
-  push:
-    branches: [main]
+  # Pre-launch: deploys run only when started by hand (Actions > Deploy to Hostinger > Run workflow).
+  # At launch, restore automatic deploys by adding back:
+  #   push:
+  #     branches: [main]
   workflow_dispatch:
 concurrency: deploy
 jobs:
