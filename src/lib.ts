@@ -2,8 +2,8 @@ import { getCollection } from 'astro:content';
 
 export const SITE = {
   name: 'GeoPo Samvid',
-  tagline: 'Geopolitics, security and political risk, grounded in data',
-  description: 'Analysis of political violence and political risk across India, South Asia and beyond, from the GeoPo Samvid event-data team.',
+  tagline: 'From events to foresight',
+  description: 'Geopolitical risk analysis built on structured event data. GeoPo Samvid turns what happens around the world into clear foresight for decision-makers.',
 };
 
 export async function publishedArticles() {

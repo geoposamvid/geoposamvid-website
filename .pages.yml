@@ -33,7 +33,7 @@ content:
         required: true
         options:
           values:
-            - { value: security, label: Security & political violence }
+            - { value: security, label: Security & conflict }
             - { value: political-risk, label: Political risk }
             - { value: maritime, label: Maritime }
             - { value: sanctions-economy, label: Sanctions & economy }

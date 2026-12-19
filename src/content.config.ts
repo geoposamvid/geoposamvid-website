@@ -3,18 +3,18 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 export const THEMES = {
-  'security': 'Security & political violence',
+  'security': 'Security & conflict',
   'political-risk': 'Political risk',
   'maritime': 'Maritime',
   'sanctions-economy': 'Sanctions & economy',
 } as const;
 
 export const REGIONS = {
-  'india': 'India',
-  'south-asia': 'South Asia',
-  'indo-pacific': 'Indo-Pacific',
-  'middle-east': 'Middle East',
   'global': 'Global',
+  'indo-pacific': 'Indo-Pacific',
+  'south-asia': 'South Asia',
+  'india': 'India',
+  'middle-east': 'Middle East',
 } as const;
 
 const themeKeys = Object.keys(THEMES) as [keyof typeof THEMES, ...(keyof typeof THEMES)[]];
