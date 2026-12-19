@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const authors = await getCollection('authors');
+---
+<Base title="Authors">
+  <div class="page-title"><div class="wrap"><h1>Authors</h1></div></div>
+  <div class="wrap page">
+    <div class="grid">
+      {authors.map((a) => (
+        <a class="author" href={`/authors/${a.id}/`}>
+          {a.data.photo && <img src={a.data.photo} alt="" />}
+          <strong>{a.data.name}</strong><span class="meta">{a.data.role}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding: 36px 20px; }
+  .author { display: flex; flex-direction: column; text-decoration: none; padding: 20px; border: 1px solid var(--line); }
+  .author img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+</style>

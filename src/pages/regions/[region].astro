@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Filters from '../../components/Filters.astro';
+import { REGIONS } from '../../content.config';
+import { publishedArticles } from '../../lib';
+export function getStaticPaths() {
+  return Object.keys(REGIONS).map((region) => ({ params: { region } }));
+}
+const region = Astro.params.region as keyof typeof REGIONS;
+const articles = (await publishedArticles()).filter((a) => a.data.regions.includes(region));
+---
+<Base title={REGIONS[region]}>
+  <div class="page-title"><div class="wrap"><span class="kicker">Topic</span><h1>{REGIONS[region]}</h1></div></div>
+  <div class="wrap page">
+    <Filters />
+    {articles.length ? <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div> : <p class="meta">No articles yet.</p>}
+  </div>
+</Base>
+<style>.page { padding: 36px 20px; }</style>

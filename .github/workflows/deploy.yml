@@ -1,0 +1,27 @@
+# Builds the site on every push to main and uploads it to Hostinger over FTP.
+# Add these in GitHub > Settings > Secrets and variables > Actions:
+#   FTP_SERVER   (Hostinger hPanel > Files > FTP Accounts, e.g. ftp.geoposamvid.in)
+#   FTP_USERNAME
+#   FTP_PASSWORD
+name: Deploy to Hostinger
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ./public_html/

@@ -1,0 +1,21 @@
+---
+// Article image, or a branded placeholder (globe grid) when no cover is set.
+interface Props { src?: string; alt?: string; label: string; }
+const { src, alt = '', label } = Astro.props;
+---
+{src ? <img class="cover" src={src} alt={alt} loading="lazy" /> : (
+  <div class="cover ph" aria-hidden="true" data-label={label}>
+    <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" stroke-width=".4">
+        <circle cx="120" cy="45" r="38" /><ellipse cx="120" cy="45" rx="18" ry="38" /><ellipse cx="120" cy="45" rx="32" ry="38" />
+        <path d="M82 45h76M86 28h68M86 62h68" />
+      </g>
+      <circle cx="120" cy="45" r="2.2" fill="currentColor" />
+    </svg>
+  </div>
+)}
+<style>
+  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .ph { position: relative; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--gold); overflow: hidden; }
+  .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+</style>

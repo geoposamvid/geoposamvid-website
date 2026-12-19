@@ -1,0 +1,48 @@
+---
+import { SITE } from '../lib';
+import { THEMES, REGIONS } from '../content.config';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap cols">
+    <div>
+      <div class="word"><span>GeoPo</span> <span class="sam">Samvid</span></div>
+      <p class="tag">Mapping Risk | Enabling Strategy</p>
+      <p class="about">{SITE.description}</p>
+    </div>
+    <div>
+      <h4>Themes</h4>
+      <ul>{Object.entries(THEMES).map(([k, v]) => <li><a href={`/themes/${k}/`}>{v}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4>Regions</h4>
+      <ul>{Object.entries(REGIONS).map(([k, v]) => <li><a href={`/regions/${k}/`}>{v}</a></li>)}</ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/methodology/">Methodology</a></li>
+        <li><a href="/authors/">Authors</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/rss.xml">RSS feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">© {year} {SITE.name}. All rights reserved.</div>
+</footer>
+<style>
+  footer { margin-top: 72px; background: var(--navy); color: #c9cfda; padding: 56px 0 24px; border-top: 4px solid var(--gold); }
+  .cols { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .word { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: #fff; }
+  .sam { color: var(--gold); }
+  .tag { font-family: var(--serif); font-style: italic; color: var(--gold); margin: 4px 0 14px; }
+  .about { font-size: .88rem; max-width: 360px; color: #9aa4b5; }
+  h4 { color: #fff; margin: 0 0 12px; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
+  ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+  li { margin: 6px 0; }
+  a { text-decoration: none; }
+  a:hover { color: var(--gold); }
+  .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2a3750; font-size: .78rem; color: #7d879a; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
+</style>

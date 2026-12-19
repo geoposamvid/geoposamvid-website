@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { THEMES } from '../content.config';
+import { formatDate, readingTime } from '../lib';
+import Cover from './Cover.astro';
+interface Props { article: CollectionEntry<'articles'>; variant?: 'default' | 'lead' | 'compact'; }
+const { article, variant = 'default' } = Astro.props;
+const d = article.data;
+const href = `/analysis/${article.id}/`;
+---
+<article class:list={['card', variant]}>
+  {variant !== 'compact' && <a href={href} class="img" tabindex="-1"><Cover src={d.cover} alt={d.coverAlt} label={THEMES[d.theme]} /></a>}
+  <div class="body">
+    <a class="kicker" href={`/themes/${d.theme}/`}>{THEMES[d.theme]}</a>
+    <h3><a href={href}>{d.title}</a></h3>
+    {variant !== 'compact' && <p class="sum">{d.summary}</p>}
+    <p class="meta">{formatDate(d.date)} · {readingTime(article.body)} min read</p>
+  </div>
+</article>
+<style>
+  .card h3 { font-size: 1.3rem; margin: 6px 0 8px; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { color: #a77a22; }
+  .img { display: block; margin-bottom: 14px; }
+  .sum { margin: 0 0 8px; color: #333c4b; }
+  .meta { margin: 0; }
+  .lead h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+  .lead .sum { font-size: 1.12rem; }
+  .compact { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .compact h3 { font-size: 1.08rem; margin: 4px 0; }
+</style>

@@ -1,0 +1,82 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Cover from '../../components/Cover.astro';
+import { THEMES, REGIONS } from '../../content.config';
+import { publishedArticles, formatDate, readingTime } from '../../lib';
+
+export async function getStaticPaths() {
+  const articles = await publishedArticles();
+  return articles.map((article) => ({ params: { id: article.id }, props: { article, all: articles } }));
+}
+const { article, all } = Astro.props;
+const d = article.data;
+const { Content } = await render(article);
+const author = await getEntry(d.author);
+const related = all
+  .filter((a) => a.id !== article.id && (a.data.theme === d.theme || a.data.regions.some((r) => d.regions.includes(r))))
+  .slice(0, 3);
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const share = encodeURIComponent(url);
+const shareTitle = encodeURIComponent(d.title);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'NewsArticle',
+  headline: d.title, description: d.summary, datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  author: author ? { '@type': 'Person', name: author.data.name } : undefined,
+  image: d.cover ? new URL(d.cover, Astro.site).toString() : undefined,
+  mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'GeoPo Samvid' },
+};
+---
+<Base title={d.title} description={d.summary} image={d.cover} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="wrap post">
+    <header>
+      <a class="kicker" href={`/themes/${d.theme}/`}>{THEMES[d.theme]}</a>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.summary}</p>
+      <p class="meta">
+        {author && <>By <a href={`/authors/${author.id}/`}>{author.data.name}</a> · </>}
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        {d.updated && <> · Updated {formatDate(d.updated)}</>}
+        {` · ${readingTime(article.body)} min read`}
+      </p>
+      {d.regions.length > 0 && (
+        <ul class="chips">{d.regions.map((r) => <li><a href={`/regions/${r}/`}>{REGIONS[r]}</a></li>)}</ul>
+      )}
+    </header>
+    {d.cover && <div class="cover-wrap"><Cover src={d.cover} alt={d.coverAlt} label={THEMES[d.theme]} /></div>}
+    <div class="prose"><Content /></div>
+    <footer class="share meta">
+      Share:
+      <a href={`https://twitter.com/intent/tweet?url=${share}&text=${shareTitle}`} target="_blank" rel="noopener">X</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${share}`} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={`https://wa.me/?text=${shareTitle}%20${share}`} target="_blank" rel="noopener">WhatsApp</a>
+    </footer>
+  </article>
+  <div class="wrap">
+    {related.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>Related</h2></div>
+        <div class="grid">{related.map((a) => <ArticleCard article={a} />)}</div>
+      </section>
+    )}
+    <section class="section"><Newsletter /></section>
+  </div>
+</Base>
+<style>
+  .post { padding-top: 40px; }
+  .prose { margin-top: 28px; }
+  .post header { max-width: 760px; }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); }
+  .dek { font-size: 1.25rem; color: var(--muted); margin: 0 0 12px; }
+  .cover-wrap { margin: 28px 0 36px; max-width: 1000px; }
+  h1 { font-weight: 700; }
+  .share a { font-weight: 600; text-decoration: none; color: var(--navy); }
+  .share a:hover { color: #a77a22; }
+  .share { border-top: 1px solid var(--line); padding-top: 16px; max-width: 700px; }
+  .share { display: flex; gap: 14px; margin-top: 32px; }
+  .chips { margin-top: 12px; }
+</style>

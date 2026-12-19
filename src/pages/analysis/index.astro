@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Filters from '../../components/Filters.astro';
+import { publishedArticles } from '../../lib';
+const articles = await publishedArticles();
+---
+<Base title="Analysis" description="All GeoPo Samvid analysis on security, political violence and political risk.">
+  <div class="page-title"><div class="wrap"><h1>Analysis</h1><p>Security, political violence and political risk, explained.</p></div></div>
+  <div class="wrap page">
+    <Filters />
+    <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
+  </div>
+</Base>
+<style>.page { padding: 36px 20px; }</style>

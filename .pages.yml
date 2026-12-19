@@ -1,0 +1,101 @@
+# Pages CMS (https://app.pagescms.org): the browser editor for this site.
+# Log in with GitHub, open this repo, and write. Each save is a commit, and
+# each commit to main redeploys the site to Hostinger.
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: Analysis articles
+    type: collection
+    path: src/content/articles
+    filename:
+      template: "{primary}.md"
+    view:
+      fields: [title, date, theme, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Headline, type: string, required: true }
+      - { name: summary, label: Summary (shown on cards, max 300 characters), type: text, required: true }
+      - { name: date, label: Publish date, type: date, required: true }
+      - { name: updated, label: Updated on (optional), type: date }
+      - name: author
+        label: Author
+        type: select
+        required: true
+        options:
+          values:
+            - { value: editorial-team, label: GeoPo Samvid Editorial Team }
+      - name: theme
+        label: Theme
+        type: select
+        required: true
+        options:
+          values:
+            - { value: security, label: Security & political violence }
+            - { value: political-risk, label: Political risk }
+            - { value: maritime, label: Maritime }
+            - { value: sanctions-economy, label: Sanctions & economy }
+      - name: regions
+        label: Regions
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: india, label: India }
+            - { value: south-asia, label: South Asia }
+            - { value: indo-pacific, label: Indo-Pacific }
+            - { value: middle-east, label: Middle East }
+            - { value: global, label: Global }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: cover, label: Cover image, type: image }
+      - { name: coverAlt, label: Cover image description, type: string }
+      - { name: featured, label: Lead story on homepage, type: boolean }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - { name: body, label: Article, type: rich-text }
+
+  - name: briefs
+    label: Briefs
+    type: collection
+    path: src/content/briefs
+    filename:
+      template: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - name: author
+        label: Author
+        type: select
+        required: true
+        options:
+          values:
+            - { value: editorial-team, label: GeoPo Samvid Editorial Team }
+      - name: regions
+        label: Regions
+        type: select
+        options:
+          multiple: true
+          values: [india, south-asia, indo-pacific, middle-east, global]
+      - { name: draft, label: Draft, type: boolean, default: true }
+      - { name: body, label: Brief, type: rich-text }
+
+  - name: authors
+    label: Authors
+    type: collection
+    path: src/content/authors
+    filename:
+      template: "{primary}.md"
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: Role, type: string }
+      - { name: photo, label: Photo, type: image }
+      - { name: twitter, label: X / Twitter URL, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: body, label: Bio, type: rich-text }
+
+  - { name: about, label: About page, type: file, path: src/pages/about.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }
+  - { name: methodology, label: Methodology page, type: file, path: src/pages/methodology.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }

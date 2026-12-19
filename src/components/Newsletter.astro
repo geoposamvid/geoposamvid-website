@@ -1,0 +1,24 @@
+---
+// Placeholder form: connect to a provider (Buttondown, Mailchimp, Brevo) once chosen.
+---
+<section id="newsletter" class="nl">
+  <div>
+    <span class="kicker">Newsletter</span>
+    <h2>The Samvid Brief</h2>
+    <p>One email a week: the events that mattered, mapped and explained.</p>
+  </div>
+  <form action="#newsletter" method="get">
+    <label class="sr" for="nl-email">Email address</label>
+    <input id="nl-email" type="email" name="email" placeholder="you@company.com" required />
+    <button class="btn" type="submit">Subscribe</button>
+  </form>
+</section>
+<style>
+  .nl { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--navy); color: #fff; padding: 36px 40px; border-left: 5px solid var(--gold); }
+  .nl h2 { margin: 4px 0; font-size: 1.8rem; }
+  .nl p { margin: 0; color: #b9c1cf; }
+  .kicker { color: var(--gold); }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { padding: 11px 14px; border: 1px solid #3a4760; background: #0b1220; color: #fff; border-radius: 2px; font: inherit; min-width: 260px; }
+  input::placeholder { color: #7d879a; }
+</style>
