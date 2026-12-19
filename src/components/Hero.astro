@@ -1,0 +1,56 @@
+---
+// Homepage brand band, matching the LinkedIn banner (light, contour rings, pulse line).
+---
+<section class="hero">
+  <svg class="art" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hero-pulse" x1="0" x2="1">
+        <stop offset="0" stop-color="#3b3fd8" stop-opacity="0" />
+        <stop offset=".45" stop-color="#e0245e" stop-opacity=".6" />
+        <stop offset=".8" stop-color="#ff5a1f" />
+        <stop offset="1" stop-color="#ffb627" />
+      </linearGradient>
+      <radialGradient id="hero-glow" cx=".78" cy=".35" r=".5">
+        <stop offset="0" stop-color="#ffb627" stop-opacity=".28" />
+        <stop offset=".5" stop-color="#e0245e" stop-opacity=".12" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="600" height="400" fill="url(#hero-glow)" />
+    <g fill="none" stroke-width="2.5">
+      <path d="M330 -20 C300 120 330 300 420 420" stroke="#3b3fd8" opacity=".45" />
+      <path d="M370 -20 C340 130 380 290 470 420" stroke="#8a2be2" opacity=".5" />
+      <path d="M520 20 C430 0 395 120 420 200 C445 280 540 330 620 320" stroke="#e0245e" opacity=".55" />
+      <path d="M535 70 C470 60 450 140 470 195 C495 255 570 280 620 270" stroke="#ff5a1f" opacity=".6" />
+      <path d="M555 110 C510 110 500 160 515 190 C535 225 585 225 600 200 C615 170 595 110 555 110 Z" stroke="#ffb627" opacity=".8" />
+    </g>
+    <path d="M0 300 H480 L492 270 L506 330 L524 210 L540 300 H600" fill="none" stroke="url(#hero-pulse)" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="524" cy="210" r="7" fill="#ffb627" />
+  </svg>
+  <div class="wrap in">
+    <p class="eyebrow">Market intelligence with a geopolitical lens</p>
+    <h1><span>Read the world.</span> <span class="hot">Move first.</span></h1>
+    <p class="tag">Mapping Risk <i>·</i> Enabling Strategy</p>
+    <div class="ctas">
+      <a class="btn" href="/analysis/">Read the analysis</a>
+      <a class="ghost" href="/about/">About GeoPo Samvid →</a>
+    </div>
+  </div>
+  <div class="scale"></div>
+</section>
+<style>
+  .hero { position: relative; overflow: hidden; background: linear-gradient(110deg, #eceaf8 0%, #fff 30%, #fff 55%, #fdf3f1 100%); }
+  .art { position: absolute; right: 0; top: 0; height: 100%; width: min(60%, 720px); }
+  .in { position: relative; padding-top: 64px; padding-bottom: 72px; }
+  .eyebrow { margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--royal); }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 0; }
+  h1 span { display: block; }
+  .hot { background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { margin: 18px 0 0; font-size: .85rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+  .tag i { font-style: normal; margin: 0 8px; }
+  .ctas { display: flex; gap: 22px; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+  .ghost { font-weight: 600; text-decoration: none; color: var(--night); }
+  .ghost:hover { color: var(--royal); }
+  .scale { height: 5px; background: var(--heat-scale); }
+  @media (max-width: 720px) { .art { width: 100%; opacity: .35; } .in { padding-top: 44px; padding-bottom: 52px; } }
+</style>

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 export const SITE = {
   name: 'GeoPo Samvid',
   tagline: 'Read the world. Move first',
-  description: 'Market intelligence built on structured event data. GeoPo Samvid turns what happens around the world into clear foresight for decision-makers, starting with geopolitics.',
+  description: 'Market intelligence with a geopolitical lens. GeoPo Samvid turns what happens around the world into clear foresight for decision-makers.',
 };
 
 export async function publishedArticles() {

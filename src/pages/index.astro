@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import Newsletter from '../components/Newsletter.astro';
+import Hero from '../components/Hero.astro';
 import { THEMES } from '../content.config';
 import { publishedArticles, publishedBriefs, formatDate } from '../lib';
 
@@ -14,6 +15,7 @@ const byTheme = Object.entries(THEMES)
   .filter((t) => t.items.length);
 ---
 <Base>
+  <Hero />
   <div class="wrap">
     <section class="top">
       <div class="lead">{lead && <ArticleCard article={lead} variant="lead" />}</div>
