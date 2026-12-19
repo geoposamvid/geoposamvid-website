@@ -2,6 +2,8 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Themes are the topic areas of the site. Add new ones here (and in .pages.yml)
+// as GeoPo Samvid expands beyond geopolitics, e.g. 'markets', 'energy', 'technology'.
 export const THEMES = {
   'security': 'Security & conflict',
   'political-risk': 'Political risk',

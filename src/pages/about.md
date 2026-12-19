@@ -5,6 +5,8 @@ description: Who we are and what we do.
 ---
 *Placeholder: PK to replace with the final About text.*
 
-**From events to foresight.** GeoPo Samvid tracks the developments that shape geopolitical risk, from unrest and security incidents to sanctions and policy shifts. Our team codes each event into a structured database with its location, the actors involved and its impact, and our analysis is built on that record.
+**From events to foresight.** GeoPo Samvid is a market intelligence company. We track the developments that move markets and shape strategy, and turn them into clear, evidence-based insight. Our first focus is geopolitics: unrest and security incidents, sanctions, policy shifts and the risks they create, with more sectors to follow.
 
-*Samvid* means knowledge and understanding. Our aim is to turn the daily flood of news into clear, evidence-based foresight for businesses, researchers and policy readers.
+Our team codes each event into a structured database with its location, the actors involved and its impact, and our analysis is built on that record.
+
+*Samvid* means knowledge and understanding. Our aim is to turn the daily flood of news into clear foresight for businesses, investors and policy readers.
