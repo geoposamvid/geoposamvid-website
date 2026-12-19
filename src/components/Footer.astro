@@ -6,8 +6,7 @@ const year = new Date().getFullYear();
 <footer>
   <div class="wrap cols">
     <div>
-      <div class="word"><span>GeoPo</span> <span class="sam">Samvid</span></div>
-      <p class="tag">Mapping Risk | Enabling Strategy</p>
+      <img class="logo" src="/logo-dark.svg" alt="GeoPo Samvid" width="259" height="62" />
       <p class="about">{SITE.description}</p>
     </div>
     <div>
@@ -32,17 +31,16 @@ const year = new Date().getFullYear();
   <div class="wrap copy">© {year} {SITE.name}. All rights reserved.</div>
 </footer>
 <style>
-  footer { margin-top: 72px; background: var(--navy); color: #c9cfda; padding: 56px 0 24px; border-top: 4px solid var(--gold); }
+  footer { margin-top: 72px; background: var(--night); color: #c8c8de; padding: 56px 0 24px; position: relative; }
+  footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--heat-scale); }
+  .logo { height: 58px; width: auto; margin-bottom: 14px; }
   .cols { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr 1fr; }
-  .word { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: #fff; }
-  .sam { color: var(--gold); }
-  .tag { font-family: var(--serif); font-style: italic; color: var(--gold); margin: 4px 0 14px; }
-  .about { font-size: .88rem; max-width: 360px; color: #9aa4b5; }
+  .about { font-size: .88rem; max-width: 360px; color: #9c9cbc; }
   h4 { color: #fff; margin: 0 0 12px; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
   ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
   li { margin: 6px 0; }
   a { text-decoration: none; }
-  a:hover { color: var(--gold); }
-  .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2a3750; font-size: .78rem; color: #7d879a; }
+  a:hover { color: var(--saffron); }
+  .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid #2a2a5e; font-size: .78rem; color: #7f7fa3; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
 </style>

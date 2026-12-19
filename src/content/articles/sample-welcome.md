@@ -13,7 +13,7 @@ This is a **sample article** so you can see how the article page looks. Delete i
 
 ## Subheadings look like this
 
-Paragraphs are set in a readable serif. You can add [links](https://www.geoposamvid.in), lists and quotes:
+Paragraphs are set for comfortable reading. You can add [links](https://www.geoposamvid.in), lists and quotes:
 
 - Events are coded with location, actors and severity
 - Analysis draws on that structured record

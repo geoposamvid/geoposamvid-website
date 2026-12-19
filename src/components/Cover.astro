@@ -1,21 +1,30 @@
 ---
-// Article image, or a branded placeholder (globe grid) when no cover is set.
+// Article image, or a branded placeholder (heat rings + pulse) when no cover is set.
 interface Props { src?: string; alt?: string; label: string; }
-const { src, alt = '', label } = Astro.props;
+const { src, alt = '' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
 ---
 {src ? <img class="cover" src={src} alt={alt} loading="lazy" /> : (
-  <div class="cover ph" aria-hidden="true" data-label={label}>
+  <div class="cover ph" aria-hidden="true">
     <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">
-      <g fill="none" stroke="currentColor" stroke-width=".4">
-        <circle cx="120" cy="45" r="38" /><ellipse cx="120" cy="45" rx="18" ry="38" /><ellipse cx="120" cy="45" rx="32" ry="38" />
-        <path d="M82 45h76M86 28h68M86 62h68" />
-      </g>
-      <circle cx="120" cy="45" r="2.2" fill="currentColor" />
+      <defs>
+        <radialGradient id={`h${uid}`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffb627" />
+          <stop offset=".18" stop-color="#ff5a1f" />
+          <stop offset=".38" stop-color="#e0245e" />
+          <stop offset=".6" stop-color="#8a2be2" />
+          <stop offset=".82" stop-color="#3b3fd8" />
+          <stop offset="1" stop-color="#3b3fd8" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="160" height="90" fill="#12123a" />
+      <circle cx="116" cy="45" r="66" fill={`url(#h${uid})`} opacity=".9" />
+      <path d="M0 52 H92 L100 34 L108 64 L116 22 L124 52 H160" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
     </svg>
   </div>
 )}
 <style>
   .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .ph { position: relative; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--gold); overflow: hidden; }
-  .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+  .ph { position: relative; overflow: hidden; background: var(--night); }
+  .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 </style>

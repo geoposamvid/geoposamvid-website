@@ -10,21 +10,13 @@ const nav = [
   { href: '/about/', label: 'About' },
 ];
 const path = Astro.url.pathname;
-const today = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<div class="topbar">
-  <div class="wrap row">
-    <span>{today}</span>
-    <span class="tag">Mapping Risk <i>|</i> Enabling Strategy</span>
-  </div>
-</div>
 <header class="site-header">
-  <div class="wrap bar">
-    <a href="/" class="logo" aria-label={`${SITE.name} home`}>
-      <img src="/logo-mark.png" alt="" width="52" height="52" />
-      <span class="word"><span class="geo">GeoPo</span> <span class="sam">Samvid</span></span>
-    </a>
-    <a class="btn" href="/#newsletter">Subscribe</a>
+  <div class="top">
+    <div class="wrap bar">
+      <a href="/" class="logo"><img src="/logo-dark.svg" alt={SITE.name} width="259" height="62" /></a>
+      <a class="btn" href="/#newsletter">Subscribe</a>
+    </div>
   </div>
   <nav aria-label="Main">
     <ul class="wrap">
@@ -35,28 +27,19 @@ const today = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'nu
   </nav>
 </header>
 <style>
-  .topbar { background: var(--navy); color: #c9cfda; font-size: .78rem; }
-  .row { display: flex; justify-content: space-between; padding-top: 7px; padding-bottom: 7px; }
-  .tag { font-family: var(--serif); font-style: italic; color: var(--gold); letter-spacing: .02em; }
-  .tag i { color: #6c7790; font-style: normal; margin: 0 4px; }
-  .site-header { background: #fff; border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
-  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .word { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; letter-spacing: -.01em; line-height: 1; }
-  .geo { color: var(--navy); }
-  .sam { color: var(--gold); }
-  nav { border-top: 1px solid var(--line); }
+  .top { background: var(--night); }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+  .logo img { display: block; height: 62px; width: auto; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); position: relative; }
+  nav::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--heat-scale); }
   nav ul { display: flex; gap: 28px; list-style: none; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
-  nav a { display: block; padding: 12px 0; text-decoration: none; font-weight: 600; font-size: .88rem; border-bottom: 3px solid transparent; white-space: nowrap; }
-  nav a[aria-current='page'], nav a:hover { border-bottom-color: var(--gold); }
+  nav a { display: block; padding: 14px 0 11px; text-decoration: none; font-weight: 600; font-size: .9rem; border-bottom: 3px solid transparent; white-space: nowrap; }
+  nav a:hover { color: var(--royal); }
+  nav a[aria-current='page'] { border-image: var(--heat) 1; border-bottom-style: solid; color: var(--night); }
   @media (max-width: 720px) {
-    .tag { display: none; }
-    .word { font-size: 1.45rem; }
-    .logo img { width: 42px; height: 42px; }
+    .logo img { height: 46px; }
     nav ul { gap: 20px; }
-    .bar .btn { padding: 8px 12px; font-size: .85rem; }
+    .bar .btn { padding: 8px 14px; font-size: .85rem; }
   }
-  @media (max-width: 420px) {
-    .bar .btn { display: none; }
-  }
+  @media (max-width: 400px) { .bar .btn { display: none; } }
 </style>

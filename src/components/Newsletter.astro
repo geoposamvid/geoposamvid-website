@@ -14,11 +14,12 @@
   </form>
 </section>
 <style>
-  .nl { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--navy); color: #fff; padding: 36px 40px; border-left: 5px solid var(--gold); }
+  .nl { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--night); color: #fff; padding: 36px 40px; border-radius: 14px; position: relative; overflow: hidden; }
+  .nl::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #3b3fd8, #8a2be2, #e0245e, #ff5a1f, #ffb627); }
   .nl h2 { margin: 4px 0; font-size: 1.8rem; }
-  .nl p { margin: 0; color: #b9c1cf; }
-  .kicker { color: var(--gold); }
+  .nl p { margin: 0; color: #c0c0da; }
+  .kicker { color: var(--saffron); }
   form { display: flex; gap: 8px; flex-wrap: wrap; }
-  input { padding: 11px 14px; border: 1px solid #3a4760; background: #0b1220; color: #fff; border-radius: 2px; font: inherit; min-width: 260px; }
-  input::placeholder { color: #7d879a; }
+  input { padding: 11px 14px; border: 1px solid #34346e; background: #0b0b2a; color: #fff; border-radius: 999px; padding-left: 18px; font: inherit; min-width: 260px; }
+  input::placeholder { color: #8080a8; }
 </style>
