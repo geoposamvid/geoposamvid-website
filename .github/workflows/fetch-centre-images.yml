@@ -1,0 +1,32 @@
+# One-off helper: downloads the approved Unsplash photos for the research centres
+# into public/centres/ and commits them. Run from Actions > Fetch centre images.
+name: Fetch centre images
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p public/centres
+          get() {
+            curl -fsSL "https://images.unsplash.com/$2?w=1600&h=640&fit=crop&q=72&fm=jpg" -o "public/centres/$1.jpg"
+            curl -fsSL "https://images.unsplash.com/$2?w=640&h=520&fit=crop&q=72&fm=jpg" -o "public/centres/$1-card.jpg"
+          }
+          get conflict photo-1591189824978-f02efb41ae13
+          get defence photo-1614121174144-bd53a169780e
+          get energy photo-1588011930968-eadac80e6a5a
+          get ai-cyber photo-1550751827-4bd374c3f58b
+          get supply-chain photo-1769837496184-32831581c55a
+          get health-security photo-1631085095031-049d439d6b27
+          ls -la public/centres
+      - name: Commit
+        run: |
+          git config user.name "GeoPo Samvid"
+          git config user.email "geoposamvid@users.noreply.github.com"
+          git add public/centres
+          git commit -m "Add research centre images (Unsplash licence)" || echo "No changes"
+          git push
