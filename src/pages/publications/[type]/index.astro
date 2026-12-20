@@ -17,7 +17,7 @@ const articles = (await publishedArticles()).filter((a) => a.data.type === key);
     <TypeChips />
     {articles.length
       ? <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
-      : <p class="empty">The first {t.name.toLowerCase()} are on their way. <a href="/#newsletter">Subscribe</a> to hear when they're published.</p>}
+      : <p class="empty">The first {t.name.toLowerCase()} are on their way.</p>}
   </div>
 </Base>
 <style>.page { padding: 28px 24px; } .grid { margin-top: 28px; } .empty { margin-top: 32px; color: var(--slate); }</style>

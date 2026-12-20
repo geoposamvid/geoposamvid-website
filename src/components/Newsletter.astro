@@ -1,7 +1,9 @@
 ---
-// Placeholder form: connect to a provider (Buttondown, Mailchimp, Brevo) once chosen.
+// Placeholder form: connect to a provider (e.g. Brevo) and set SITE.newsletter = true in src/lib.ts.
+import { SITE } from '../lib';
 ---
-<section id="newsletter" class="nl">
+{SITE.newsletter && (
+<div class="section"><section id="newsletter" class="nl">
   <div>
     <span class="kicker">Newsletter</span>
     <h2>The Samvid Brief</h2>
@@ -18,7 +20,8 @@
       ))}
     </fieldset>
   </form>
-</section>
+</section></div>
+)}
 <style>
   .nl { display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--night); color: #fff; padding: 36px 40px; border-radius: 14px; position: relative; overflow: hidden; }
   .nl::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #3b3fd8, #8a2be2, #e0245e, #ff5a1f, #ffb627); }

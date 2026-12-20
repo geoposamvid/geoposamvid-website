@@ -23,7 +23,7 @@ const others = Object.entries(CENTRES).filter(([k]) => k !== key);
       <div class="section-head"><h2>Other centres</h2><a href="/centres/">All centres →</a></div>
       <ul class="chips">{others.map(([k, o]) => <li><a href={`/centres/${k}/`}>{o.name}</a></li>)}</ul>
     </section>
-    <section class="section"><Newsletter /></section>
+    <Newsletter />
   </div>
 </Base>
 <style>

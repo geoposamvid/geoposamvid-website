@@ -4,6 +4,8 @@ import { PUB_TYPES } from './content.config';
 export const SITE = {
   name: 'GeoPo Samvid',
   tagline: 'Read the world. Move first',
+  // Newsletter signup boxes are hidden until an email service (e.g. Brevo) is connected.
+  newsletter: false,
   description: 'Market intelligence with a geopolitical lens. GeoPo Samvid turns what happens around the world into clear foresight for decision-makers.',
 };
 
