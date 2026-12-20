@@ -1,0 +1,31 @@
+{
+  "name": "in.geoposamvid/research",
+  "title": "GeoPo Samvid research",
+  "version": "1.0.0",
+  "description": "Read-only search and reading of GeoPo Samvid's published geopolitical research.",
+  "websiteUrl": "https://www.geoposamvid.in/",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "geoposamvid-research",
+    "title": "GeoPo Samvid research",
+    "version": "1.0.0"
+  },
+  "url": "https://www.geoposamvid.in/mcp.php",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.geoposamvid.in/mcp.php"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.geoposamvid.in/mcp.php"
+    }
+  ],
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false
+  },
+  "documentationUrl": "https://www.geoposamvid.in/llms.txt"
+}

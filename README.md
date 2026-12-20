@@ -25,5 +25,8 @@ Centres, publication types and regions are defined in `src/content.config.ts` (a
 ## Deploying
 `.github/workflows/deploy.yml` builds and uploads `dist/` to Hostinger's `public_html` on every push to `main`. It needs three repository secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
 
+## AI agents
+After each build the workflow runs `python3 scripts/agent_ready.py dist`. It adds structured data to every page and writes `llms.txt`, a Markdown copy of each page, `agent-index.json` and the sitemap's last-changed dates. `public/mcp.php` (a read-only MCP server) and `public/webmcp.js` read those files. The email, social profiles and description for structured data are at the top of the script.
+
 ## Search
 Site search is built by [Pagefind](https://pagefind.app) after each build (`npm run build`). It indexes article and page text, so new articles are searchable as soon as they are published.
