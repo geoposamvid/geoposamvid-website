@@ -1,6 +1,8 @@
 # Hostinger (Apache/LiteSpeed): HTTPS, www, 404 page and caching
 DirectoryIndex index.html index.php
 RewriteEngine On
+# Old WordPress install left on the server: keep it unreachable
+RewriteRule ^(wp-.*|xmlrpc\.php|index\.php|readme\.html|license\.txt)$ - [R=404,L]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.geoposamvid.in%{REQUEST_URI} [L,R=301]
