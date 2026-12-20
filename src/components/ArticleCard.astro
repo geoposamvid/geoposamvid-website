@@ -1,23 +1,25 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { THEMES } from '../content.config';
-import { formatDate, readingTime } from '../lib';
+import { CENTRES, PUB_TYPES } from '../content.config';
+import { articleUrl, formatDate, readingTime } from '../lib';
 import Cover from './Cover.astro';
 interface Props { article: CollectionEntry<'articles'>; variant?: 'default' | 'lead' | 'compact'; }
 const { article, variant = 'default' } = Astro.props;
 const d = article.data;
-const href = `/analysis/${article.id}/`;
+const href = articleUrl(article);
 ---
 <article class:list={['card', variant]}>
-  {variant !== 'compact' && <a href={href} class="img" tabindex="-1"><Cover src={d.cover} alt={d.coverAlt} label={THEMES[d.theme]} /></a>}
+  {variant !== 'compact' && <a href={href} class="img" tabindex="-1"><Cover src={d.cover} alt={d.coverAlt} label={CENTRES[d.centre].name} /></a>}
   <div class="body">
-    <a class="kicker" href={`/themes/${d.theme}/`}>{THEMES[d.theme]}</a>
+    <p class="tags"><a class="kicker" href={`/centres/${d.centre}/`}>{CENTRES[d.centre].name}</a>{d.type !== 'analysis' && <span class="type">{PUB_TYPES[d.type].name.replace(/s$/, '')}</span>}</p>
     <h3><a href={href}>{d.title}</a></h3>
     {variant !== 'compact' && <p class="sum">{d.summary}</p>}
     <p class="meta">{formatDate(d.date)} · {readingTime(article.body)} min read</p>
   </div>
 </article>
 <style>
+  .tags { margin: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .type { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--royal); background: #ececfd; padding: 2px 8px; border-radius: 999px; }
   .card h3 { font-size: 1.3rem; margin: 6px 0 8px; }
   .card h3 a { text-decoration: none; }
   .card h3 a:hover { color: var(--royal); }

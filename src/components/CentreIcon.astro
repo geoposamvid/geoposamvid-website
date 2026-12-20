@@ -1,0 +1,20 @@
+---
+// Simple line icons per centre, drawn in the brand heat colours.
+interface Props { centre: string; }
+const { centre } = Astro.props;
+const paths: Record<string, string> = {
+  'conflict': 'M4 20 L12 4 L20 20 Z M12 10 V14 M12 17 V17.5',
+  'defence': 'M12 3 L20 6 V12 C20 16.5 16.5 20 12 21 C7.5 20 4 16.5 4 12 V6 Z',
+  'energy': 'M13 2 L5 13 H11 L10 22 L19 10 H13 Z',
+  'ai-cyber': 'M7 7 H17 V17 H7 Z M10 3 V7 M14 3 V7 M10 17 V21 M14 17 V21 M3 10 H7 M3 14 H7 M17 10 H21 M17 14 H21',
+  'supply-chain': 'M3 8 H14 V16 H3 Z M14 11 H18 L21 14 V16 H14 M6 18.5 A1.5 1.5 0 1 0 6 18.49 M17 18.5 A1.5 1.5 0 1 0 17 18.49',
+  'health-security': 'M9 3 H15 V9 H21 V15 H15 V21 H9 V15 H3 V9 H9 Z',
+};
+---
+<span class="ci" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d={paths[centre] ?? 'M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3'} /></svg>
+</span>
+<style>
+  .ci { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--night); }
+  .ci svg { width: 26px; height: 26px; fill: none; stroke: var(--vermilion); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+</style>

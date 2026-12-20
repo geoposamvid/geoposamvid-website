@@ -1,9 +1,10 @@
 ---
-title: "Sample: what new sanctions mean for Indian exporters"
+title: "Sample paper: sanctions, oil flows and energy security"
 summary: "Placeholder card to fill the layout. Replace with real analysis."
 date: 2026-12-13
 author: editorial-team
-theme: sanctions-economy
+type: paper
+centre: energy
 regions: [india, global]
 draft: false
 ---

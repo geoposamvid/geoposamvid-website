@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../lib';
-import { THEMES, REGIONS } from '../content.config';
+import { CENTRES, PUB_TYPES } from '../content.config';
 const year = new Date().getFullYear();
 ---
 <footer>
@@ -11,20 +11,24 @@ const year = new Date().getFullYear();
       <p class="about">{SITE.description}</p>
     </div>
     <div>
-      <h4>Themes</h4>
-      <ul>{Object.entries(THEMES).map(([k, v]) => <li><a href={`/themes/${k}/`}>{v}</a></li>)}</ul>
+      <h4>Centres</h4>
+      <ul>{Object.entries(CENTRES).map(([k, c]) => <li><a href={`/centres/${k}/`}>{c.name}</a></li>)}</ul>
     </div>
     <div>
-      <h4>Regions</h4>
-      <ul>{Object.entries(REGIONS).map(([k, v]) => <li><a href={`/regions/${k}/`}>{v}</a></li>)}</ul>
+      <h4>Publications</h4>
+      <ul>
+        {Object.values(PUB_TYPES).map((t) => <li><a href={`/publications/${t.slug}/`}>{t.name}</a></li>)}
+        <li><a href="/insights/">Insights</a></li>
+      </ul>
     </div>
     <div>
       <h4>Company</h4>
       <ul>
-        <li><a href="/about/">About</a></li>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/services/">Services</a></li>
         <li><a href="/methodology/">Methodology</a></li>
         <li><a href="/authors/">Authors</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/contact/">Contact us</a></li>
         <li><a href="/rss.xml">RSS feed</a></li>
       </ul>
     </div>
@@ -35,7 +39,7 @@ const year = new Date().getFullYear();
   footer { margin-top: 72px; background: var(--night); color: #c8c8de; padding: 56px 0 24px; position: relative; }
   footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--heat-scale); }
   .logo { height: 58px; width: auto; margin-bottom: 14px; }
-  .cols { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .cols { display: grid; gap: 36px; grid-template-columns: 1.6fr 1.2fr 1fr 1fr; }
   .slogan { margin: 0 0 8px; font-weight: 700; font-size: 1.05rem; background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
   .about { font-size: .88rem; max-width: 360px; color: #9c9cbc; }
   h4 { color: #fff; margin: 0 0 12px; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }

@@ -4,17 +4,19 @@ Article site for www.geoposamvid.in. Built with [Astro](https://astro.build), ed
 
 ## Writing an article
 1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Open this repository, then **Analysis articles > Add an entry**.
-3. Fill in headline, summary, theme and regions, write the article, and keep **Draft** ticked until it's ready.
+2. Open this repository, then **Publications > Add an entry**.
+3. Fill in headline, summary, publication type, centre and regions, write the article, and keep **Draft** ticked until it's ready.
 4. Untick **Draft** and save. The site rebuilds and goes live in about 2 minutes.
 
 ## Sections
-- `/analysis/` all articles, filterable by `/themes/<theme>/` and `/regions/<region>/`
-- `/briefs/` short weekly notes
-- `/authors/`, `/about/`, `/methodology/`, `/contact/`
+- `/centres/` six research centres, each at `/centres/<centre>/`
+- `/publications/` all research, with `/publications/analysis/`, `/publications/reports/`, `/publications/papers/`
+- `/insights/` placeholder for live data from the GeoPo Samvid CMS
+- `/services/` consulting, advisory, risk assessment
+- `/about/`, `/methodology/`, `/authors/`, `/contact/`
 - `/rss.xml` feed, `/sitemap-index.xml` for search engines
 
-Themes and regions are defined in `src/content.config.ts` (and mirrored in `.pages.yml`).
+Centres, publication types and regions are defined in `src/content.config.ts` (and mirrored in `.pages.yml`).
 
 ## Running locally
     npm install

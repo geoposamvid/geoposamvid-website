@@ -1,18 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import CentreIcon from '../components/CentreIcon.astro';
 import Newsletter from '../components/Newsletter.astro';
 import Hero from '../components/Hero.astro';
-import { THEMES } from '../content.config';
-import { publishedArticles, publishedBriefs, formatDate } from '../lib';
+import { CENTRES } from '../content.config';
+import { publishedArticles, articleUrl, formatDate } from '../lib';
 
 const articles = await publishedArticles();
 const lead = articles.find((a) => a.data.featured) ?? articles[0];
 const rest = articles.filter((a) => a !== lead);
-const briefs = (await publishedBriefs()).slice(0, 4);
-const byTheme = Object.entries(THEMES)
-  .map(([k, label]) => ({ k, label, items: articles.filter((a) => a.data.theme === k).slice(0, 3) }))
-  .filter((t) => t.items.length);
+const reports = articles.filter((a) => a.data.type !== 'analysis').slice(0, 4);
+const analysis = rest.filter((a) => a.data.type === 'analysis').slice(0, 6);
 ---
 <Base>
   <Hero />
@@ -21,13 +20,13 @@ const byTheme = Object.entries(THEMES)
       <div class="lead">{lead && <ArticleCard article={lead} variant="lead" />}</div>
       <aside class="side">
         <div class="box">
-          <h2 class="label">Latest briefs</h2>
+          <h2 class="label">Reports & papers</h2>
           <ol>
-            {briefs.map((b) => (
-              <li><a href={`/briefs/${b.id}/`}>{b.data.title}</a><span class="meta">{formatDate(b.data.date)}</span></li>
+            {reports.map((r) => (
+              <li><a href={articleUrl(r)}>{r.data.title}</a><span class="meta">{formatDate(r.data.date)}</span></li>
             ))}
           </ol>
-          <a href="/briefs/" class="more">All briefs →</a>
+          <a href="/publications/" class="more">All publications →</a>
         </div>
         <div class="box">
           <h2 class="label">Also new</h2>
@@ -35,37 +34,50 @@ const byTheme = Object.entries(THEMES)
         </div>
       </aside>
     </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Research centres</h2><a href="/centres/">All centres →</a></div>
+      <div class="centres">
+        {Object.entries(CENTRES).map(([k, c]) => (
+          <a class="centre" href={`/centres/${k}/`}><CentreIcon centre={k} /><span>{c.name}</span></a>
+        ))}
+      </div>
+    </section>
   </div>
 
   <section class="desk">
     <div class="wrap desk-in">
       <div>
-        <span class="kicker">The Samvid data desk</span>
+        <span class="kicker">Insights · Coming soon</span>
         <h2>Analysis built on structured event data</h2>
-        <p>Every development we track, from unrest and security incidents to sanctions and policy shifts, is coded by location, actors and impact. Our analysts write from that record, not from headlines alone.</p>
+        <p>Every development we track, from unrest and security incidents to sanctions and policy shifts, is coded by location, actors and impact. Soon you'll be able to explore it live.</p>
       </div>
-      <a class="btn" href="/methodology/">How we work</a>
+      <a class="btn" href="/insights/">Preview Insights</a>
     </div>
   </section>
 
   <div class="wrap">
-    <section class="section">
-      <div class="section-head"><h2>Latest analysis</h2><a href="/analysis/">View all →</a></div>
-      <div class="grid">{rest.slice(0, 6).map((a) => <ArticleCard article={a} />)}</div>
-    </section>
-
-    {byTheme.map((t) => (
+    {analysis.length > 0 && (
       <section class="section">
-        <div class="section-head"><h2>{t.label}</h2><a href={`/themes/${t.k}/`}>More →</a></div>
-        <div class="grid">{t.items.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="section-head"><h2>Latest analysis</h2><a href="/publications/analysis/">View all →</a></div>
+        <div class="grid">{analysis.map((a) => <ArticleCard article={a} />)}</div>
       </section>
-    ))}
+    )}
+
+    <section class="section">
+      <div class="section-head"><h2>Services</h2><a href="/services/">All services →</a></div>
+      <div class="svc">
+        <a href="/services/consulting/"><strong>Consulting</strong><span>Bespoke research for your questions.</span></a>
+        <a href="/services/advisory/"><strong>Advisory</strong><span>Ongoing counsel for leadership teams.</span></a>
+        <a href="/services/risk-assessment/"><strong>Risk Assessment</strong><span>Country, sector and project risk ratings.</span></a>
+      </div>
+    </section>
 
     <section class="section"><Newsletter /></section>
   </div>
 </Base>
 <style>
-  .top { display: grid; grid-template-columns: 1.9fr 1fr; gap: 44px; padding: 40px 0 48px; }
+  .top { display: grid; grid-template-columns: 1.9fr 1fr; gap: 44px; padding: 48px 0; }
   .side { display: grid; gap: 28px; align-content: start; }
   .box { border-top: 3px solid var(--night); padding-top: 12px; }
   .label { font-family: var(--sans); font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; color: var(--night); margin: 0 0 4px; }
@@ -75,12 +87,21 @@ const byTheme = Object.entries(THEMES)
   .side li a { font-weight: 650; font-size: 1.05rem; text-decoration: none; line-height: 1.3; }
   .side li a:hover { color: var(--royal); }
   .more { display: inline-block; margin-top: 10px; font-size: .85rem; font-weight: 600; text-decoration: none; }
-  .desk { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+  .centres { display: grid; gap: 16px; grid-template-columns: repeat(6, 1fr); }
+  @media (max-width: 1100px) { .centres { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .centres { grid-template-columns: repeat(2, 1fr); } }
+  .centre { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 650; line-height: 1.3; }
+  .centre:hover { border-color: var(--night); box-shadow: 0 10px 24px rgba(18, 18, 58, .1); }
+  .desk { background: var(--night); color: #fff; position: relative; overflow: hidden; margin-top: 16px; }
   .desk::after { content: ''; position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,182,39,.55) 0%, rgba(255,90,31,.45) 18%, rgba(224,36,94,.35) 34%, rgba(138,43,226,.28) 52%, rgba(59,63,216,.2) 68%, transparent 72%); pointer-events: none; }
-  .desk-in { position: relative; z-index: 1; }
+  .desk-in { position: relative; z-index: 1; display: flex; gap: 32px; align-items: center; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; flex-wrap: wrap; }
   .desk .kicker { color: var(--saffron); }
-  .desk-in { display: flex; gap: 32px; align-items: center; justify-content: space-between; padding-top: 36px; padding-bottom: 36px; flex-wrap: wrap; }
   .desk h2 { font-size: 1.7rem; margin: 6px 0; }
   .desk p { margin: 0; max-width: 680px; color: #c0c0da; }
-    @media (max-width: 900px) { .top { grid-template-columns: 1fr; } }
+  .svc { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .svc a { padding: 24px; border-radius: 14px; background: var(--cloud); text-decoration: none; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid var(--vermilion); }
+  .svc a:hover { background: #efeef8; }
+  .svc strong { font-size: 1.15rem; }
+  .svc span { color: var(--slate); }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr; } }
 </style>

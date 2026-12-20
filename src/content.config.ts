@@ -2,14 +2,43 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Themes are the topic areas of the site. Add new ones here (and in .pages.yml)
-// as GeoPo Samvid expands beyond geopolitics, e.g. 'markets', 'energy', 'technology'.
-export const THEMES = {
-  'security': 'Security & conflict',
-  'political-risk': 'Political risk',
-  'maritime': 'Maritime',
-  'sanctions-economy': 'Sanctions & economy',
+// Research centres. Add a new one here (and in .pages.yml) as GeoPo Samvid
+// expands, e.g. 'geoeconomics': { name: 'Geoeconomics & Markets', ... }.
+export const CENTRES = {
+  'conflict': {
+    name: 'Conflict & Civil Unrest',
+    blurb: 'Armed conflict, insurgency, protest and civil unrest: where instability is rising, who is driving it and what it means for people and business.',
+  },
+  'defence': {
+    name: 'Defence & Wargaming',
+    blurb: 'Military capabilities, doctrine and force posture, tested through scenario analysis and wargames.',
+  },
+  'energy': {
+    name: 'Energy Security',
+    blurb: 'Oil, gas, power and critical minerals: supply risks, chokepoints and the geopolitics of the energy transition.',
+  },
+  'ai-cyber': {
+    name: 'AI, Cyber & Future Conflict',
+    blurb: 'Cyber operations, AI and emerging technologies, and how they are changing competition and warfare.',
+  },
+  'supply-chain': {
+    name: 'Supply Chain & Trade',
+    blurb: 'Sanctions, trade routes, maritime security and the disruptions that ripple through global supply chains.',
+  },
+  'health-security': {
+    name: 'Health Security',
+    blurb: 'Pandemics, biosecurity and health system resilience as drivers of economic and political risk.',
+  },
 } as const;
+export type CentreKey = keyof typeof CENTRES;
+
+// Publication types, each with its own listing under /publications/<slug>/
+export const PUB_TYPES = {
+  'analysis': { name: 'Latest Analysis', slug: 'analysis', blurb: 'Timely analysis of the developments that matter.' },
+  'report': { name: 'Strategic Reports', slug: 'reports', blurb: 'In-depth reports on long-term risks and strategic shifts.' },
+  'paper': { name: 'Research Papers', slug: 'papers', blurb: 'Methodical, evidence-led research from our centres.' },
+} as const;
+export type PubType = keyof typeof PUB_TYPES;
 
 export const REGIONS = {
   'global': 'Global',
@@ -17,10 +46,12 @@ export const REGIONS = {
   'south-asia': 'South Asia',
   'india': 'India',
   'middle-east': 'Middle East',
+  'europe': 'Europe',
+  'africa': 'Africa',
+  'americas': 'Americas',
 } as const;
 
-const themeKeys = Object.keys(THEMES) as [keyof typeof THEMES, ...(keyof typeof THEMES)[]];
-const regionKeys = Object.keys(REGIONS) as [keyof typeof REGIONS, ...(keyof typeof REGIONS)[]];
+const keys = <T extends object>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
@@ -30,23 +61,14 @@ const articles = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     author: reference('authors'),
-    theme: z.enum(themeKeys),
-    regions: z.array(z.enum(regionKeys)).default([]),
+    type: z.enum(keys(PUB_TYPES)).default('analysis'),
+    centre: z.enum(keys(CENTRES)),
+    regions: z.array(z.enum(keys(REGIONS))).default([]),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    pdf: z.string().optional(),
     featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
-  }),
-});
-
-const briefs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/briefs' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    author: reference('authors'),
-    regions: z.array(z.enum(regionKeys)).default([]),
     draft: z.boolean().default(false),
   }),
 });
@@ -62,4 +84,4 @@ const authors = defineCollection({
   }),
 });
 
-export const collections = { articles, briefs, authors };
+export const collections = { articles, authors };

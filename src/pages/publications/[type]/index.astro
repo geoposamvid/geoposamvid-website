@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import TypeChips from '../../../components/TypeChips.astro';
+import { PUB_TYPES, type PubType } from '../../../content.config';
+import { publishedArticles } from '../../../lib';
+export function getStaticPaths() {
+  return Object.entries(PUB_TYPES).map(([key, t]) => ({ params: { type: t.slug }, props: { key } }));
+}
+const key = Astro.props.key as PubType;
+const t = PUB_TYPES[key];
+const articles = (await publishedArticles()).filter((a) => a.data.type === key);
+---
+<Base title={t.name} description={t.blurb}>
+  <div class="page-title"><div class="wrap"><span class="kicker">Publications</span><h1>{t.name}</h1><p>{t.blurb}</p></div></div>
+  <div class="wrap page">
+    <TypeChips />
+    {articles.length
+      ? <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
+      : <p class="empty">The first {t.name.toLowerCase()} are on their way. <a href="/#newsletter">Subscribe</a> to hear when they're published.</p>}
+  </div>
+</Base>
+<style>.page { padding: 28px 24px; } .grid { margin-top: 28px; } .empty { margin-top: 32px; color: var(--slate); }</style>

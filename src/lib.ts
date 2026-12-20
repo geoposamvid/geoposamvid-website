@@ -1,4 +1,5 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { PUB_TYPES } from './content.config';
 
 export const SITE = {
   name: 'GeoPo Samvid',
@@ -11,9 +12,8 @@ export async function publishedArticles() {
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export async function publishedBriefs() {
-  const all = await getCollection('briefs', ({ data }) => import.meta.env.DEV || !data.draft);
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+export function articleUrl(a: CollectionEntry<'articles'>) {
+  return `/publications/${PUB_TYPES[a.data.type].slug}/${a.id}/`;
 }
 
 export function readingTime(body = '') {

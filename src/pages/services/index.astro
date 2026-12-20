@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+const services = [
+  { href: '/services/consulting/', name: 'Consulting', text: 'Bespoke research and analysis that answers your specific questions, from market entry to crisis planning.' },
+  { href: '/services/advisory/', name: 'Advisory', text: 'Ongoing access to our analysts and regular briefings for leadership and strategy teams.' },
+  { href: '/services/risk-assessment/', name: 'Risk Assessment', text: 'Structured country, sector and project risk ratings, built on our event data.' },
+];
+---
+<Base title="Services" description="Consulting, advisory and risk assessment from GeoPo Samvid.">
+  <div class="page-title"><div class="wrap"><span class="kicker">Services</span><h1>Work with us</h1><p>Turn our intelligence into decisions for your organisation.</p></div></div>
+  <div class="wrap page">
+    <div class="svc">
+      {services.map((s, i) => (
+        <a class="card" href={s.href}>
+          <span class="num">0{i + 1}</span>
+          <h2>{s.name}</h2>
+          <p>{s.text}</p>
+          <span class="more">Learn more →</span>
+        </a>
+      ))}
+    </div>
+    <div class="cta">
+      <div><h2>Have a question about risk?</h2><p>Tell us what you need and we'll suggest the right approach.</p></div>
+      <a class="btn" href="/contact/">Contact us</a>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding: 40px 24px; }
+  .svc { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { padding: 30px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+  .card:hover { box-shadow: 0 12px 30px rgba(18, 18, 58, .12); }
+  .num { font-weight: 800; font-size: 1.4rem; background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card h2 { margin: 0; font-size: 1.5rem; }
+  .card p { margin: 0; color: #3a3d58; flex: 1; }
+  .more { font-weight: 600; color: var(--royal); }
+  .cta { margin-top: 48px; padding: 32px 36px; border-radius: 14px; background: var(--cloud); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cta h2 { margin: 0 0 4px; }
+  .cta p { margin: 0; color: var(--slate); }
+</style>

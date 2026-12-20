@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import TypeChips from '../../components/TypeChips.astro';
+import { publishedArticles } from '../../lib';
+const articles = await publishedArticles();
+---
+<Base title="Publications" description="Analysis, strategic reports and research papers from GeoPo Samvid.">
+  <div class="page-title"><div class="wrap"><span class="kicker">Publications</span><h1>Research & analysis</h1><p>Analysis, strategic reports and research papers from our centres.</p></div></div>
+  <div class="wrap page">
+    <TypeChips />
+    <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
+  </div>
+</Base>
+<style>.page { padding: 28px 24px; } .grid { margin-top: 28px; }</style>

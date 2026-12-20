@@ -1,0 +1,9 @@
+---
+import { PUB_TYPES } from '../content.config';
+const path = Astro.url.pathname;
+const cur = (href: string) => (path === href ? 'page' : undefined);
+---
+<ul class="chips">
+  <li><a href="/publications/" aria-current={cur('/publications/')}>All</a></li>
+  {Object.values(PUB_TYPES).map((t) => <li><a href={`/publications/${t.slug}/`} aria-current={cur(`/publications/${t.slug}/`)}>{t.name}</a></li>)}
+</ul>

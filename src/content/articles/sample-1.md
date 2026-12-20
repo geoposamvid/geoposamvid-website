@@ -1,9 +1,10 @@
 ---
-title: "Sample: maritime security in the Arabian Sea"
+title: "Sample report: maritime chokepoints and global trade in 2027"
 summary: "Placeholder card to fill the layout. Replace with real analysis."
 date: 2026-12-11
 author: editorial-team
-theme: maritime
+type: report
+centre: supply-chain
 regions: [indo-pacific, middle-east]
 draft: false
 ---

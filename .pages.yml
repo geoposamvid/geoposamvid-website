@@ -7,17 +7,39 @@ media:
 
 content:
   - name: articles
-    label: Analysis articles
+    label: Publications
     type: collection
     path: src/content/articles
     filename:
       template: "{primary}.md"
     view:
-      fields: [title, date, theme, draft]
+      fields: [title, type, centre, date, draft]
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Headline, type: string, required: true }
       - { name: summary, label: Summary (shown on cards, max 300 characters), type: text, required: true }
+      - name: type
+        label: Publication type
+        type: select
+        required: true
+        default: analysis
+        options:
+          values:
+            - { value: analysis, label: Latest Analysis }
+            - { value: report, label: Strategic Report }
+            - { value: paper, label: Research Paper }
+      - name: centre
+        label: Research centre
+        type: select
+        required: true
+        options:
+          values:
+            - { value: conflict, label: Conflict & Civil Unrest }
+            - { value: defence, label: Defence & Wargaming }
+            - { value: energy, label: Energy Security }
+            - { value: ai-cyber, label: "AI, Cyber & Future Conflict" }
+            - { value: supply-chain, label: Supply Chain & Trade }
+            - { value: health-security, label: Health Security }
       - { name: date, label: Publish date, type: date, required: true }
       - { name: updated, label: Updated on (optional), type: date }
       - name: author
@@ -27,61 +49,27 @@ content:
         options:
           values:
             - { value: editorial-team, label: GeoPo Samvid Editorial Team }
-      - name: theme
-        label: Theme
-        type: select
-        required: true
-        options:
-          values:
-            - { value: security, label: Security & conflict }
-            - { value: political-risk, label: Political risk }
-            - { value: maritime, label: Maritime }
-            - { value: sanctions-economy, label: Sanctions & economy }
       - name: regions
         label: Regions
         type: select
         options:
           multiple: true
           values:
-            - { value: india, label: India }
-            - { value: south-asia, label: South Asia }
-            - { value: indo-pacific, label: Indo-Pacific }
-            - { value: middle-east, label: Middle East }
             - { value: global, label: Global }
+            - { value: indo-pacific, label: Indo-Pacific }
+            - { value: south-asia, label: South Asia }
+            - { value: india, label: India }
+            - { value: middle-east, label: Middle East }
+            - { value: europe, label: Europe }
+            - { value: africa, label: Africa }
+            - { value: americas, label: Americas }
       - { name: tags, label: Tags, type: string, list: true }
       - { name: cover, label: Cover image, type: image }
       - { name: coverAlt, label: Cover image description, type: string }
+      - { name: pdf, label: PDF download (reports and papers), type: file }
       - { name: featured, label: Lead story on homepage, type: boolean }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
-      - { name: body, label: Article, type: rich-text }
-
-  - name: briefs
-    label: Briefs
-    type: collection
-    path: src/content/briefs
-    filename:
-      template: "{primary}.md"
-    view:
-      fields: [title, date, draft]
-      default: { sort: date, order: desc }
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
-      - name: author
-        label: Author
-        type: select
-        required: true
-        options:
-          values:
-            - { value: editorial-team, label: GeoPo Samvid Editorial Team }
-      - name: regions
-        label: Regions
-        type: select
-        options:
-          multiple: true
-          values: [india, south-asia, indo-pacific, middle-east, global]
-      - { name: draft, label: Draft, type: boolean, default: true }
-      - { name: body, label: Brief, type: rich-text }
+      - { name: body, label: Text, type: rich-text }
 
   - name: authors
     label: Authors
@@ -99,3 +87,7 @@ content:
 
   - { name: about, label: About page, type: file, path: src/pages/about.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }
   - { name: methodology, label: Methodology page, type: file, path: src/pages/methodology.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }
+  - { name: service-consulting, label: "Service: Consulting", type: file, path: src/pages/services/consulting.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }
+  - { name: service-advisory, label: "Service: Advisory", type: file, path: src/pages/services/advisory.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }
+  - { name: service-risk-assessment, label: "Service: Risk Assessment", type: file, path: src/pages/services/risk-assessment.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }
+  - { name: contact, label: Contact page, type: file, path: src/pages/contact.md, fields: [{ name: layout, type: string, hidden: true }, { name: title, type: string }, { name: description, type: string }, { name: body, type: rich-text }] }

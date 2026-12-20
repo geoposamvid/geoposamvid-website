@@ -1,45 +1,108 @@
 ---
 import { SITE } from '../lib';
-const nav = [
-  { href: '/analysis/', label: 'Analysis' },
-  { href: '/briefs/', label: 'Briefs' },
-  { href: '/themes/security/', label: 'Security' },
-  { href: '/themes/political-risk/', label: 'Political Risk' },
-  { href: '/themes/maritime/', label: 'Maritime' },
-  { href: '/methodology/', label: 'Methodology' },
-  { href: '/about/', label: 'About' },
+import { CENTRES, PUB_TYPES } from '../content.config';
+
+type Item = { href: string; label: string; desc?: string };
+type Menu = { label: string; href: string; items?: Item[] };
+const menus: Menu[] = [
+  {
+    label: 'Centres', href: '/centres/',
+    items: Object.entries(CENTRES).map(([k, c]) => ({ href: `/centres/${k}/`, label: c.name })),
+  },
+  {
+    label: 'Publications', href: '/publications/',
+    items: Object.values(PUB_TYPES).map((t) => ({ href: `/publications/${t.slug}/`, label: t.name, desc: t.blurb })),
+  },
+  { label: 'Insights', href: '/insights/' },
+  {
+    label: 'Services', href: '/services/',
+    items: [
+      { href: '/services/consulting/', label: 'Consulting', desc: 'Bespoke research for your questions.' },
+      { href: '/services/advisory/', label: 'Advisory', desc: 'Ongoing counsel for leadership teams.' },
+      { href: '/services/risk-assessment/', label: 'Risk Assessment', desc: 'Country, sector and project risk ratings.' },
+    ],
+  },
+  { label: 'About', href: '/about/' },
 ];
 const path = Astro.url.pathname;
+const active = (m: Menu) => path.startsWith(m.href);
 ---
 <header class="site-header">
   <div class="top">
     <div class="wrap bar">
       <a href="/" class="logo"><img src="/logo-dark.svg" alt={SITE.name} width="259" height="62" /></a>
-      <a class="btn" href="/#newsletter">Subscribe</a>
+      <nav class="main" aria-label="Main">
+        <ul class="menus">
+          {menus.map((m) => (
+            <li class:list={['menu', { has: m.items }]}>
+              <a href={m.href} class="top-link" aria-current={active(m) ? 'page' : undefined}>
+                {m.label}{m.items && <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>}
+              </a>
+              {m.items && (
+                <div class:list={['drop', { wide: m.items.length > 4 }]}>
+                  <ul>
+                    {m.items.map((i) => (
+                      <li><a href={i.href}><strong>{i.label}</strong>{i.desc && <span>{i.desc}</span>}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="btn contact" href="/contact/">Contact us</a>
+      <details class="mobile">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div class="sheet">
+          {menus.map((m) => (
+            <div class="group">
+              <a href={m.href} class="gtitle">{m.label}</a>
+              {m.items && <ul>{m.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>}
+            </div>
+          ))}
+          <a class="btn" href="/contact/">Contact us</a>
+        </div>
+      </details>
     </div>
   </div>
-  <nav aria-label="Main">
-    <ul class="wrap">
-      {nav.map((n) => (
-        <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
-      ))}
-    </ul>
-  </nav>
+  <div class="stripe"></div>
 </header>
 <style>
   .top { background: var(--night); }
-  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
-  .logo img { display: block; height: 62px; width: auto; }
-  nav { background: #fff; border-bottom: 1px solid var(--line); position: relative; }
-  nav::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--heat-scale); }
-  nav ul { display: flex; gap: 28px; list-style: none; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
-  nav a { display: block; padding: 14px 0 11px; text-decoration: none; font-weight: 600; font-size: .9rem; border-bottom: 3px solid transparent; white-space: nowrap; }
-  nav a:hover { color: var(--royal); }
-  nav a[aria-current='page'] { border-image: var(--heat) 1; border-bottom-style: solid; color: var(--night); }
-  @media (max-width: 720px) {
+  .bar { display: flex; align-items: center; gap: 28px; padding-top: 12px; padding-bottom: 12px; }
+  .logo { flex: none; }
+  .logo img { display: block; height: 56px; width: auto; }
+  .stripe { height: 3px; background: var(--heat-scale); }
+  .main { flex: 1; display: flex; justify-content: flex-end; }
+  .menus { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .menu { position: relative; }
+  .top-link { display: flex; align-items: center; gap: 6px; padding: 10px 12px; color: #e6e6f5; text-decoration: none; font-weight: 600; font-size: .92rem; border-radius: 6px; }
+  .top-link:hover, .menu:focus-within .top-link { color: #fff; background: rgba(255, 255, 255, .08); }
+  .top-link[aria-current='page'] { color: var(--saffron); }
+  .chev { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .drop { position: absolute; top: 100%; left: 0; padding-top: 10px; display: none; z-index: 50; }
+  .menu:hover .drop, .menu:focus-within .drop { display: block; }
+  .drop ul { list-style: none; margin: 0; padding: 10px; background: #fff; border-radius: 12px; box-shadow: 0 18px 40px rgba(18, 18, 58, .22); min-width: 290px; border-top: 3px solid transparent; border-image: var(--heat-scale) 1; }
+  .drop.wide ul { display: grid; grid-template-columns: 1fr 1fr; min-width: 520px; }
+  .drop a { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; }
+  .drop a:hover { background: var(--cloud); }
+  .drop strong { display: block; font-size: .92rem; color: var(--night); }
+  .drop span { display: block; font-size: .8rem; color: var(--slate); margin-top: 2px; }
+  .contact { flex: none; }
+  .mobile { display: none; position: relative; }
+  .mobile summary { list-style: none; cursor: pointer; display: grid; gap: 5px; padding: 10px; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile summary span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+  .sheet { position: absolute; right: 0; top: 100%; margin-top: 10px; width: min(88vw, 340px); max-height: 80vh; overflow: auto; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 18px 40px rgba(18, 18, 58, .3); z-index: 60; }
+  .group { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .gtitle { font-weight: 700; text-decoration: none; display: block; padding: 4px 0; }
+  .group ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 10px; }
+  .group li a { display: block; padding: 5px 0; font-size: .92rem; color: var(--slate); text-decoration: none; }
+  .sheet .btn { margin-top: 14px; width: 100%; text-align: center; }
+  @media (max-width: 1080px) {
+    .main, .contact { display: none; }
+    .mobile { display: block; margin-left: auto; }
     .logo img { height: 46px; }
-    nav ul { gap: 20px; }
-    .bar .btn { padding: 8px 14px; font-size: .85rem; }
   }
-  @media (max-width: 400px) { .bar .btn { display: none; } }
 </style>

@@ -1,9 +1,10 @@
 ---
-title: "Sample article: why event data changes how we read the news"
+title: "Sample: why event data changes how we read the news"
 summary: "A placeholder article that shows the layout. Replace or delete it before launch."
 date: 2026-12-19
 author: editorial-team
-theme: political-risk
+type: analysis
+centre: conflict
 regions: [india, south-asia]
 tags: [methodology]
 featured: true

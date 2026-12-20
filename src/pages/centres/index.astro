@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import CentreIcon from '../../components/CentreIcon.astro';
+import { CENTRES } from '../../content.config';
+import { publishedArticles } from '../../lib';
+const articles = await publishedArticles();
+const count = (k: string) => articles.filter((a) => a.data.centre === k).length;
+---
+<Base title="Research Centres" description="GeoPo Samvid's research centres cover conflict, defence, energy, technology, supply chains and health security.">
+  <div class="page-title"><div class="wrap"><span class="kicker">Research Centres</span><h1>Our centres</h1><p>Six specialist centres, one connected view of risk.</p></div></div>
+  <div class="wrap page">
+    <div class="centres">
+      {Object.entries(CENTRES).map(([k, c]) => (
+        <a class="centre" href={`/centres/${k}/`}>
+          <CentreIcon centre={k} />
+          <h2>{c.name}</h2>
+          <p>{c.blurb}</p>
+          <span class="meta">{count(k) ? `${count(k)} publication${count(k) > 1 ? 's' : ''}` : 'Coming soon'} →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding: 40px 24px; }
+  .centres { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .centre { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff; transition: box-shadow .15s, transform .15s; }
+  .centre:hover { box-shadow: 0 12px 30px rgba(18, 18, 58, .12); transform: translateY(-2px); }
+  .centre h2 { font-size: 1.35rem; margin: 6px 0 0; }
+  .centre p { margin: 0; color: #3a3d58; flex: 1; }
+  .centre .meta { font-weight: 600; color: var(--royal); }
+</style>
