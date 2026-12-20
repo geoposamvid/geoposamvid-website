@@ -3,14 +3,15 @@ layout: ../../layouts/Page.astro
 title: Advisory
 description: Ongoing counsel for leadership teams.
 ---
-*Placeholder: PK to replace with the final description of this service.*
+Risk doesn't wait for the next board meeting. Our advisory service gives your leadership and strategy teams regular, direct access to our analysts, so you always know what is changing and what it means for you.
 
 ## What you get
-- A clear brief agreed with you at the start
-- Analysis drawn from our centres and event data
-- A written deliverable and a briefing with our analysts
+- Regular briefings on the regions, sectors and risks that matter to you
+- Direct access to our analysts when events break
+- Early warning on developments that could affect your plans
+- Input to strategy sessions and board discussions
 
-## Who it's for
-Businesses, investors and public bodies that need to understand geopolitical and market risk.
+## Best for
+Organisations with operations, investments or supply chains exposed to geopolitical change.
 
-[Contact us](/contact/) to discuss your needs.
+[Contact us](/contact/) to set up a conversation.

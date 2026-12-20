@@ -3,14 +3,15 @@ layout: ../../layouts/Page.astro
 title: Risk Assessment
 description: Country, sector and project risk ratings.
 ---
-*Placeholder: PK to replace with the final description of this service.*
+Our risk assessments turn our structured event data into ratings you can compare and track. Each rating is scored consistently, explained in plain language and updated as conditions change.
 
 ## What you get
-- A clear brief agreed with you at the start
-- Analysis drawn from our centres and event data
-- A written deliverable and a briefing with our analysts
+- Risk ratings by country, region, sector or specific project site
+- Scores built from coded events, covering security, political, operational and supply-chain risk
+- A short explanation of the drivers behind each score
+- Updates when the risk picture shifts
 
-## Who it's for
-Businesses, investors and public bodies that need to understand geopolitical and market risk.
+## Best for
+Comparing markets, screening locations and monitoring exposure over time.
 
-[Contact us](/contact/) to discuss your needs.
+[Contact us](/contact/) to request a sample assessment.

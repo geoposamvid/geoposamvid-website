@@ -3,14 +3,15 @@ layout: ../../layouts/Page.astro
 title: Consulting
 description: Bespoke research for your questions.
 ---
-*Placeholder: PK to replace with the final description of this service.*
+When you face a specific decision, such as entering a new market, protecting a project or planning for a crisis, our analysts research it for you. We combine our event data with expert analysis to give you a clear, evidence-based answer.
 
 ## What you get
-- A clear brief agreed with you at the start
-- Analysis drawn from our centres and event data
-- A written deliverable and a briefing with our analysts
+- A brief agreed with you at the start, setting the questions and scope
+- Research drawn from our centres and event database
+- A written report with findings, scenarios and recommendations
+- A briefing with the analysts who did the work
 
-## Who it's for
-Businesses, investors and public bodies that need to understand geopolitical and market risk.
+## Typical projects
+Market-entry risk reviews, scenario planning, crisis and contingency analysis, and due diligence on political and security risk.
 
-[Contact us](/contact/) to discuss your needs.
+[Contact us](/contact/) to discuss your project.
