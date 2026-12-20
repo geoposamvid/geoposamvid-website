@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CentreIcon from '../../components/CentreIcon.astro';
 import { CENTRES } from '../../content.config';
 import { publishedArticles } from '../../lib';
 const articles = await publishedArticles();
@@ -12,7 +11,7 @@ const count = (k: string) => articles.filter((a) => (a.data.centres as string[])
     <div class="centres">
       {Object.entries(CENTRES).map(([k, c]) => (
         <a class="centre" href={`/centres/${k}/`}>
-          <CentreIcon centre={k} />
+          <span class="pic" style={`background-image:url(/centres/${k}-card.jpg)`}></span>
           <h2>{c.name}</h2>
           <p>{c.blurb}</p>
           <span class="meta">{count(k) ? `${count(k)} publication${count(k) > 1 ? 's' : ''}` : 'Coming soon'} →</span>
@@ -24,7 +23,8 @@ const count = (k: string) => articles.filter((a) => (a.data.centres as string[])
 <style>
   .page { padding: 40px 24px; }
   .centres { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
-  .centre { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff; transition: box-shadow .15s, transform .15s; }
+  .pic { display: block; margin: -28px -28px 8px; height: 170px; background: var(--night) center/cover no-repeat; }
+  .centre { overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff; transition: box-shadow .15s, transform .15s; }
   .centre:hover { box-shadow: 0 12px 30px rgba(18, 18, 58, .12); transform: translateY(-2px); }
   .centre h2 { font-size: 1.35rem; margin: 6px 0 0; }
   .centre p { margin: 0; color: #3a3d58; flex: 1; }

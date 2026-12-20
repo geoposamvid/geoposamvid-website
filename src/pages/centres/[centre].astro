@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import CentreIcon from '../../components/CentreIcon.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import { CENTRES, type CentreKey } from '../../content.config';
 import { publishedArticles } from '../../lib';
@@ -14,7 +13,7 @@ const articles = (await publishedArticles()).filter((a) => (a.data.centres as st
 const others = Object.entries(CENTRES).filter(([k]) => k !== key);
 ---
 <Base title={c.name} description={c.blurb}>
-  <div class="page-title"><div class="wrap head"><CentreIcon centre={key} /><div><span class="kicker">Research Centre</span><h1>{c.name}</h1><p>{c.blurb}</p></div></div></div>
+  <div class="page-title hero" style={`background-image:url(/centres/${key}.jpg)`}><div class="wrap head"><div><span class="kicker">Research Centre</span><h1>{c.name}</h1><p>{c.blurb}</p></div></div></div>
   <div class="wrap page">
     {articles.length
       ? <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
@@ -27,7 +26,13 @@ const others = Object.entries(CENTRES).filter(([k]) => k !== key);
   </div>
 </Base>
 <style>
-  .head { display: flex; gap: 20px; align-items: flex-start; }
+  .head { display: flex; gap: 20px; align-items: flex-start; position: relative; }
+  .hero { background: var(--night) center/cover no-repeat; color: #fff; padding: 80px 0 72px; border-bottom: 0; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,18,58,.95) 30%, rgba(18,18,58,.4)); }
+  .hero :global(.kicker) { color: var(--saffron); }
+  .hero h1 { color: #fff; }
+  .hero p { color: #d9d9ee; }
+  @media (max-width: 700px) { .hero { padding: 56px 0 48px; } .hero::before { background: rgba(18,18,58,.82); } }
   .page { padding: 40px 24px; }
   .empty { color: var(--slate); font-size: 1.05rem; }
 </style>

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import CentreIcon from '../components/CentreIcon.astro';
 import Newsletter from '../components/Newsletter.astro';
 import Hero from '../components/Hero.astro';
 import { CENTRES } from '../content.config';
@@ -39,7 +38,7 @@ const latest = rest.slice(0, 6);
       <div class="section-head"><h2>Research centres</h2><a href="/centres/">All centres →</a></div>
       <div class="centres">
         {Object.entries(CENTRES).map(([k, c]) => (
-          <a class="centre" href={`/centres/${k}/`}><CentreIcon centre={k} /><span>{c.name}</span></a>
+          <a class="centre" href={`/centres/${k}/`} style={`background-image:url(/centres/${k}-card.jpg)`}><span>{c.name}</span></a>
         ))}
       </div>
     </section>
@@ -97,8 +96,11 @@ const latest = rest.slice(0, 6);
   .centres { display: grid; gap: 16px; grid-template-columns: repeat(6, 1fr); }
   @media (max-width: 1100px) { .centres { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 600px) { .centres { grid-template-columns: repeat(2, 1fr); } }
-  .centre { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 650; line-height: 1.3; }
-  .centre:hover { border-color: var(--night); box-shadow: 0 10px 24px rgba(18, 18, 58, .1); }
+  .centre { position: relative; display: flex; align-items: flex-end; min-height: 200px; padding: 18px 16px; border-radius: 14px; overflow: hidden; text-decoration: none; color: #fff; font-weight: 700; font-size: 1.02rem; line-height: 1.25; background: var(--night) center/cover no-repeat; transition: transform .15s, box-shadow .15s; }
+  .centre::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,58,.12) 15%, rgba(18,18,58,.92) 100%); }
+  .centre span { position: relative; }
+  .centre span::after { content: ''; display: block; width: 28px; height: 3px; margin-top: 8px; background: var(--heat); }
+  .centre:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(18, 18, 58, .22); }
   .desk { background: var(--night); color: #fff; position: relative; overflow: hidden; margin-top: 16px; }
   .desk::after { content: ''; position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,182,39,.55) 0%, rgba(255,90,31,.45) 18%, rgba(224,36,94,.35) 34%, rgba(138,43,226,.28) 52%, rgba(59,63,216,.2) 68%, transparent 72%); pointer-events: none; }
   .desk-in { position: relative; z-index: 1; display: flex; gap: 32px; align-items: center; justify-content: space-between; padding-top: 40px; padding-bottom: 40px; flex-wrap: wrap; }
