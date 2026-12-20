@@ -11,7 +11,7 @@ cover: /uploads/01-iran-hormuz-tanker-strikes.jpg
 coverAlt: "The deck of a crude oil tanker heading into a sunset at sea"
 coverCredit: "Illustrative image · Pexels"
 coverCreditUrl: "https://www.pexels.com/photo/oil-tanker-at-sea-during-sunset-36563588/"
-featured: false
+featured: true
 draft: false
 ---
 
