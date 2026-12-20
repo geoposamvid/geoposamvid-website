@@ -46,7 +46,6 @@ const active = (m: Menu) => path.startsWith(m.href);
 <header class="site-header">
   <div class="util">
     <div class="wrap urow">
-      <span class="pos">Market intelligence with a geopolitical lens</span>
       <div class="ulinks">
         <form class="usearch" action="/search/" method="get" role="search">
           <label class="sr" for="q">Search</label>
@@ -99,8 +98,7 @@ const active = (m: Menu) => path.startsWith(m.href);
 </header>
 <style>
   .util { background: #0b0b2a; color: #a9a9cc; font-size: .78rem; }
-  .urow { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 6px; padding-bottom: 6px; }
-  .pos { letter-spacing: .04em; }
+  .urow { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding-top: 6px; padding-bottom: 6px; }
   .ulinks { display: flex; align-items: center; gap: 18px; }
   .ulinks a { color: #e6e6f5; text-decoration: none; font-weight: 600; }
   .ulinks a:hover { color: var(--saffron); }
@@ -141,7 +139,6 @@ const active = (m: Menu) => path.startsWith(m.href);
   .group li a { display: block; padding: 5px 0; font-size: .92rem; color: var(--slate); text-decoration: none; }
   .sheet .btn { margin-top: 14px; width: 100%; text-align: center; }
   .menu:nth-last-child(-n+2) .drop { left: auto; right: 0; }
-  @media (max-width: 640px) { .pos { display: none; } .urow { justify-content: flex-end; } }
   @media (max-width: 1180px) {
     .main, .contact { display: none; }
     .mobile { display: block; margin-left: auto; }
