@@ -13,7 +13,7 @@ content:
     filename:
       template: "{primary}.md"
     view:
-      fields: [title, type, centre, date, draft]
+      fields: [title, type, date, draft]
       default: { sort: date, order: desc }
     fields:
       - { name: title, label: Headline, type: string, required: true }
@@ -28,11 +28,12 @@ content:
             - { value: analysis, label: Latest Analysis }
             - { value: report, label: Strategic Report }
             - { value: paper, label: Research Paper }
-      - name: centre
-        label: Research centre
+      - name: centres
+        label: Research centres (first one is the main centre)
         type: select
         required: true
         options:
+          multiple: true
           values:
             - { value: conflict, label: Conflict & Civil Unrest }
             - { value: defence, label: Defence & Wargaming }
@@ -63,9 +64,11 @@ content:
             - { value: europe, label: Europe }
             - { value: africa, label: Africa }
             - { value: americas, label: Americas }
-      - { name: tags, label: Tags, type: string, list: true }
-      - { name: cover, label: Cover image, type: image }
+      - { name: tags, label: "Topics (e.g. Terrorism, Sanctions)", type: string, list: true }
+      - { name: cover, label: Cover image (optional; a branded graphic is used if empty), type: image }
       - { name: coverAlt, label: Cover image description, type: string }
+      - { name: coverCredit, label: "Image credit (e.g. Photo: Jane Doe / Wikimedia Commons, CC BY 4.0)", type: string }
+      - { name: coverCreditUrl, label: Image source link, type: string }
       - { name: pdf, label: PDF download (reports and papers), type: file }
       - { name: featured, label: Lead story on homepage, type: boolean }
       - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }

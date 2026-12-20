@@ -4,10 +4,10 @@ summary: "A placeholder article that shows the layout. Replace or delete it befo
 date: 2026-12-19
 author: editorial-team
 type: analysis
-centre: conflict
+centres: [conflict]
 regions: [india, south-asia]
-tags: [methodology]
 featured: true
+tags: [Methodology, Event data]
 draft: false
 ---
 This is a **sample article** so you can see how the article page looks. Delete it or set `draft: true` before launch.

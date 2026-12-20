@@ -62,11 +62,15 @@ const articles = defineCollection({
     updated: z.coerce.date().optional(),
     author: reference('authors'),
     type: z.enum(keys(PUB_TYPES)).default('analysis'),
-    centre: z.enum(keys(CENTRES)),
+    // First centre is the primary one (shown on cards); the article appears in every centre listed.
+    centres: z.array(z.enum(keys(CENTRES))).min(1),
     regions: z.array(z.enum(keys(REGIONS))).default([]),
+    // Topics, e.g. Terrorism, Sanctions. Each topic gets its own page at /topics/<topic>/.
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    coverCredit: z.string().optional(),     // e.g. "Photo: Jane Doe / Wikimedia Commons, CC BY 4.0"
+    coverCreditUrl: z.string().url().optional(),
     pdf: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),

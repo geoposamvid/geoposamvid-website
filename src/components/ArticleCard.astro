@@ -9,9 +9,9 @@ const d = article.data;
 const href = articleUrl(article);
 ---
 <article class:list={['card', variant]}>
-  {variant !== 'compact' && <a href={href} class="img" tabindex="-1"><Cover src={d.cover} alt={d.coverAlt} label={CENTRES[d.centre].name} /></a>}
+  {variant !== 'compact' && <a href={href} class="img" tabindex="-1"><Cover src={d.cover} alt={d.coverAlt} label={CENTRES[d.centres[0]].name} /></a>}
   <div class="body">
-    <p class="tags"><a class="kicker" href={`/centres/${d.centre}/`}>{CENTRES[d.centre].name}</a>{d.type !== 'analysis' && <span class="type">{PUB_TYPES[d.type].name.replace(/s$/, '')}</span>}</p>
+    <p class="tags"><a class="kicker" href={`/centres/${d.centres[0]}/`}>{CENTRES[d.centres[0]].name}</a>{d.type !== 'analysis' && <span class="type">{PUB_TYPES[d.type].name.replace(/s$/, '')}</span>}</p>
     <h3><a href={href}>{d.title}</a></h3>
     {variant !== 'compact' && <p class="sum">{d.summary}</p>}
     <p class="meta">{formatDate(d.date)} · {readingTime(article.body)} min read</p>

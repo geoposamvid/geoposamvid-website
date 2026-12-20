@@ -5,7 +5,7 @@ import ArticleCard from '../../../components/ArticleCard.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 import Cover from '../../../components/Cover.astro';
 import { CENTRES, PUB_TYPES, REGIONS } from '../../../content.config';
-import { publishedArticles, articleUrl, formatDate, readingTime } from '../../../lib';
+import { publishedArticles, articleUrl, formatDate, readingTime, slugify } from '../../../lib';
 
 export async function getStaticPaths() {
   const articles = await publishedArticles();
@@ -16,7 +16,7 @@ const d = article.data;
 const { Content } = await render(article);
 const author = await getEntry(d.author);
 const related = all
-  .filter((a) => a.id !== article.id && (a.data.centre === d.centre || a.data.regions.some((r) => d.regions.includes(r))))
+  .filter((a) => a.id !== article.id && (a.data.centres.some((c) => d.centres.includes(c)) || a.data.tags.some((t) => d.tags.includes(t)) || a.data.regions.some((r) => d.regions.includes(r))))
   .slice(0, 3);
 const url = new URL(Astro.url.pathname, Astro.site).toString();
 const share = encodeURIComponent(url);
@@ -34,7 +34,7 @@ const jsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article class="wrap post" data-pagefind-body>
     <header>
-      <p class="crumbs"><a href={`/publications/${PUB_TYPES[d.type].slug}/`}>{PUB_TYPES[d.type].name}</a> <span>/</span> <a class="kicker" href={`/centres/${d.centre}/`}>{CENTRES[d.centre].name}</a></p>
+      <p class="crumbs"><a href={`/publications/${PUB_TYPES[d.type].slug}/`}>{PUB_TYPES[d.type].name}</a> <span>/</span> {d.centres.map((c, i) => <>{i > 0 && <span>·</span>}<a class="kicker" href={`/centres/${c}/`}>{CENTRES[c].name}</a></>)}</p>
       <h1>{d.title}</h1>
       <p class="dek">{d.summary}</p>
       <p class="meta">
@@ -43,11 +43,11 @@ const jsonLd = {
         {d.updated && <> · Updated {formatDate(d.updated)}</>}
         {` · ${readingTime(article.body)} min read`}
       </p>
-      {d.regions.length > 0 && (
-        <ul class="chips">{d.regions.map((r) => <li><a href={`/regions/${r}/`}>{REGIONS[r]}</a></li>)}</ul>
+      {(d.regions.length > 0 || d.tags.length > 0) && (
+        <ul class="chips">{d.tags.map((t) => <li><a class="topic" href={`/topics/${slugify(t)}/`}>{t}</a></li>)}{d.regions.map((r) => <li><a href={`/regions/${r}/`}>{REGIONS[r]}</a></li>)}</ul>
       )}
     </header>
-    {d.cover && <div class="cover-wrap"><Cover src={d.cover} alt={d.coverAlt} label={CENTRES[d.centre].name} /></div>}
+    {d.cover && <figure class="cover-wrap"><Cover src={d.cover} alt={d.coverAlt} label={CENTRES[d.centres[0]].name} />{d.coverCredit && <figcaption>{d.coverCreditUrl ? <a href={d.coverCreditUrl} target="_blank" rel="noopener">{d.coverCredit}</a> : d.coverCredit}</figcaption>}</figure>}
     <div class="prose"><Content /></div>
     {d.pdf && <p class="pdf"><a class="btn" href={d.pdf} target="_blank" rel="noopener">Download the full PDF</a></p>}
     <footer class="share meta">
@@ -80,6 +80,10 @@ const jsonLd = {
   .share { border-top: 1px solid var(--line); padding-top: 16px; max-width: 700px; }
   .share { display: flex; gap: 14px; margin-top: 32px; }
   .chips { margin-top: 12px; }
+  .chips .topic { background: var(--cloud); border-color: transparent; font-weight: 600; }
+  figure { margin: 28px 0 36px; }
+  figcaption { font-size: .8rem; color: var(--slate); margin-top: 6px; }
+  figcaption a { color: inherit; }
   .crumbs { margin: 0 0 8px; font-size: .78rem; font-weight: 600; }
   .crumbs a:first-child { color: var(--royal); text-decoration: none; }
   .crumbs span { color: var(--line); margin: 0 4px; }

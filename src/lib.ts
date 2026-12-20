@@ -24,3 +24,16 @@ export function readingTime(body = '') {
 export function formatDate(d: Date) {
   return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 }
+
+export function slugify(s: string) {
+  return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function allTopics(articles: CollectionEntry<'articles'>[]) {
+  const map = new Map<string, { name: string; count: number }>();
+  for (const a of articles) for (const t of a.data.tags) {
+    const k = slugify(t); if (!k) continue;
+    const e = map.get(k) ?? { name: t, count: 0 }; e.count++; map.set(k, e);
+  }
+  return [...map.entries()].map(([slug, v]) => ({ slug, ...v })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}

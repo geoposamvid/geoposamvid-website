@@ -10,7 +10,7 @@ export function getStaticPaths() {
 }
 const key = Astro.params.centre as CentreKey;
 const c = CENTRES[key];
-const articles = (await publishedArticles()).filter((a) => a.data.centre === key);
+const articles = (await publishedArticles()).filter((a) => (a.data.centres as string[]).includes(key));
 const others = Object.entries(CENTRES).filter(([k]) => k !== key);
 ---
 <Base title={c.name} description={c.blurb}>

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { publishedArticles, allTopics, slugify } from '../../lib';
+export async function getStaticPaths() {
+  const articles = await publishedArticles();
+  return allTopics(articles).map((t) => ({
+    params: { topic: t.slug },
+    props: { name: t.name, items: articles.filter((a) => a.data.tags.some((x) => slugify(x) === t.slug)) },
+  }));
+}
+const { name, items } = Astro.props;
+---
+<Base title={name} description={`GeoPo Samvid research on ${name}.`}>
+  <div class="page-title"><div class="wrap"><span class="kicker">Topic</span><h1>{name}</h1><p>{items.length} publication{items.length === 1 ? '' : 's'}</p></div></div>
+  <div class="wrap page">
+    <div class="grid">{items.map((a) => <ArticleCard article={a} />)}</div>
+    <p class="more"><a href="/topics/">All topics →</a></p>
+  </div>
+</Base>
+<style>.page { padding: 40px 24px; } .more { margin-top: 32px; font-weight: 600; } .more a { color: var(--royal); text-decoration: none; }</style>

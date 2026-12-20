@@ -4,7 +4,7 @@ import CentreIcon from '../../components/CentreIcon.astro';
 import { CENTRES } from '../../content.config';
 import { publishedArticles } from '../../lib';
 const articles = await publishedArticles();
-const count = (k: string) => articles.filter((a) => a.data.centre === k).length;
+const count = (k: string) => articles.filter((a) => (a.data.centres as string[]).includes(k)).length;
 ---
 <Base title="Research Centres" description="GeoPo Samvid's research centres cover conflict, defence, energy, technology, supply chains and health security.">
   <div class="page-title"><div class="wrap"><span class="kicker">Research Centres</span><h1>Our centres</h1><p>Six specialist centres, one connected view of risk.</p></div></div>

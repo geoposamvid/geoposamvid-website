@@ -15,7 +15,7 @@ const menus: Menu[] = [
   },
   {
     label: 'Publications', href: '/publications/',
-    items: Object.values(PUB_TYPES).map((t) => ({ href: `/publications/${t.slug}/`, label: t.name, desc: t.blurb })),
+    items: [...Object.values(PUB_TYPES).map((t) => ({ href: `/publications/${t.slug}/`, label: t.name, desc: t.blurb })), { href: '/topics/', label: 'Browse by topic', desc: 'Terrorism, sanctions, shipping and more.' }],
   },
   {
     label: 'Data & Insights', href: '/insights/',

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedArticles, allTopics } from '../../lib';
+const topics = allTopics(await publishedArticles());
+---
+<Base title="Topics" description="Browse GeoPo Samvid research by topic.">
+  <div class="page-title"><div class="wrap"><span class="kicker">Topics</span><h1>Browse by topic</h1></div></div>
+  <div class="wrap page">
+    {topics.length
+      ? <ul class="chips big">{topics.map((t) => <li><a href={`/topics/${t.slug}/`}>{t.name} <span>{t.count}</span></a></li>)}</ul>
+      : <p class="meta">Topics appear here as articles are tagged.</p>}
+  </div>
+</Base>
+<style>
+  .page { padding: 40px 24px; }
+  .big a { font-size: 1rem; padding: 8px 16px; }
+  .big span { color: var(--slate); font-size: .8rem; margin-left: 4px; }
+</style>
