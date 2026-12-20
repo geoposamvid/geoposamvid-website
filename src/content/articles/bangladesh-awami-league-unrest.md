@@ -1,20 +1,28 @@
 ---
-title: "Bangladesh unrest flares as Sheikh Hasina's planned return nears"
-summary: "Deadly clashes between security forces and banned Awami League supporters raise the risk of wider disorder, border tension with India and garment disruption."
+title: Bangladesh unrest flares as Sheikh Hasina's planned return nears
+summary: >-
+  Deadly clashes between security forces and banned Awami League supporters
+  raise the risk of wider disorder, border tension with India and garment
+  disruption.
+type: analysis
+centres:
+  - conflict
 date: 2026-12-20
 author: editorial-team
-type: analysis
-centres: [conflict]
-regions: [south-asia, india]
-tags: [Civil unrest, Political violence, Border security]
+regions:
+  - south-asia
+  - india
+tags:
+  - Civil unrest
+  - Political violence
+  - Border security
 cover: /uploads/04-bangladesh-awami-league-unrest.jpg
-coverAlt: "Aerial view of riot police facing a crowd of protesters on a Dhaka street"
-coverCredit: "File photo · Pexels"
-coverCreditUrl: "https://www.pexels.com/photo/top-view-of-the-police-and-protestrs-during-a-march-15246717/"
+coverAlt: Aerial view of riot police facing a crowd of protesters on a Dhaka street
+coverCredit: File photo · Pexels
+coverCreditUrl: https://www.pexels.com/photo/top-view-of-the-police-and-protestrs-during-a-march-15246717/
 featured: false
 draft: false
 ---
-
 ## Key judgement
 
 Bangladesh is entering its most dangerous political window since the 2024 uprising. Sheikh Hasina's stated plan to return from India in December has turned Awami League protests into deadly confrontations in the party's heartland. More clashes are likely around any attempted return. That risk extends to India-Bangladesh relations and to the garment supply chains that dominate Bangladesh's exports.
@@ -24,6 +32,7 @@ Bangladesh is entering its most dangerous political window since the 2024 uprisi
 On Saturday, security forces clashed with supporters of the banned Awami League in Gopalganj and Madaripur, two districts long associated with the party. Supporters trying to enforce a "lockdown" blocked roads, including the Dhaka–Barishal highway, by burning tyres. Security forces responded with teargas and gunfire. A joint force of police, Border Guard Bangladesh, the Special Response Battalion and the Coast Guard was reportedly forced to withdraw from the Takerhat area.
 
 Casualty reports differ:
+
 - **Oneindia**, citing local media, reports at least five dead and more than 50 injured.
 - **UNN**, citing Bloomberg, reports at least seven dead and 75 injured, all of the dead reportedly Awami League affiliates.
 - The Awami League says about 100 members were hurt.
@@ -44,6 +53,7 @@ Hasina has lived in India since August 2024, when a student-led uprising ended h
 ## Outlook: next 7–30 days
 
 Watch for:
+
 - any concrete travel plan or date from Hasina
 - new shutdown calls in Gopalganj, Madaripur and Dhaka
 - the death toll and any curfew or army deployment
@@ -60,4 +70,3 @@ Our base case is recurring deadly clashes through the end of December, with the 
 
 - [Sheikh Hasina's possible return sparks fresh tensions in Bangladesh](https://www.oneindia.com/international/sheikh-hasinas-possible-return-sparks-fresh-tensions-in-bangladesh-5-killed-in-violent-clashes-8294513.html) (Oneindia)
 - [A new wave of political violence has swept Bangladesh](https://unn.ua/en/news/a-new-wave-of-political-violence-has-swept-bangladesh-people-have-been-killed-and-dozens-injured) (UNN, citing Bloomberg)
-- [Global Energy and Political Risks Intensify](https://www2.stockmarketwatch.com/stock-market-news/global-energy-and-political-risks-intensify-tanker-explosions-in-hormuz-and-deadly-clashes-in-bangladesh/76513/) (Stock Market Watch, automated update)
