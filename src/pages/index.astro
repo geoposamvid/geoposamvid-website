@@ -8,16 +8,16 @@ import { CENTRES } from '../content.config';
 import { publishedArticles, articleUrl, formatDate } from '../lib';
 
 const articles = await publishedArticles();
-const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const lead = articles.find((a) => a.data.featured) ?? articles.find((a) => a.data.type === 'report') ?? articles[0];
 const rest = articles.filter((a) => a !== lead);
 const reports = articles.filter((a) => a.data.type !== 'analysis').slice(0, 4);
-const analysis = rest.filter((a) => a.data.type === 'analysis').slice(0, 6);
+const latest = rest.slice(0, 6);
 ---
 <Base>
   <Hero />
   <div class="wrap">
     <section class="top">
-      <div class="lead">{lead && <ArticleCard article={lead} variant="lead" />}</div>
+      <div class="lead"><span class="flag">Flagship</span>{lead && <ArticleCard article={lead} variant="lead" />}</div>
       <aside class="side">
         <div class="box">
           <h2 class="label">Reports & papers</h2>
@@ -48,19 +48,19 @@ const analysis = rest.filter((a) => a.data.type === 'analysis').slice(0, 6);
   <section class="desk">
     <div class="wrap desk-in">
       <div>
-        <span class="kicker">Insights · Coming soon</span>
+        <span class="kicker">Data & Insights · Coming soon</span>
         <h2>Analysis built on structured event data</h2>
         <p>Every development we track, from unrest and security incidents to sanctions and policy shifts, is coded by location, actors and impact. Soon you'll be able to explore it live.</p>
       </div>
-      <a class="btn" href="/insights/">Preview Insights</a>
+      <a class="btn" href="/insights/">Preview Data & Insights</a>
     </div>
   </section>
 
   <div class="wrap">
-    {analysis.length > 0 && (
+    {latest.length > 0 && (
       <section class="section">
-        <div class="section-head"><h2>Latest analysis</h2><a href="/publications/analysis/">View all →</a></div>
-        <div class="grid">{analysis.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="section-head"><h2>Latest publications</h2><a href="/publications/">View all →</a></div>
+        <div class="grid">{latest.map((a) => <ArticleCard article={a} />)}</div>
       </section>
     )}
 
@@ -71,13 +71,20 @@ const analysis = rest.filter((a) => a.data.type === 'analysis').slice(0, 6);
         <a href="/services/advisory/"><strong>Advisory</strong><span>Ongoing counsel for leadership teams.</span></a>
         <a href="/services/risk-assessment/"><strong>Risk Assessment</strong><span>Country, sector and project risk ratings.</span></a>
       </div>
+      <div class="who">
+        <span class="label">Who we serve</span>
+        <ul>
+          <li>Corporates</li><li>Financial services & investors</li><li>Government & public sector</li><li>Academia & NGOs</li>
+        </ul>
+        <a class="btn" href="/contact/">Enquire now</a>
+      </div>
     </section>
 
     <section class="section"><Newsletter /></section>
   </div>
 </Base>
 <style>
-  .top { display: grid; grid-template-columns: 1.9fr 1fr; gap: 44px; padding: 48px 0; }
+  .top { display: grid; grid-template-columns: 1.9fr 1fr; gap: 44px; padding: 36px 0 48px; }
   .side { display: grid; gap: 28px; align-content: start; }
   .box { border-top: 3px solid var(--night); padding-top: 12px; }
   .label { font-family: var(--sans); font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; color: var(--night); margin: 0 0 4px; }
@@ -103,5 +110,10 @@ const analysis = rest.filter((a) => a.data.type === 'analysis').slice(0, 6);
   .svc a:hover { background: #efeef8; }
   .svc strong { font-size: 1.15rem; }
   .svc span { color: var(--slate); }
+  .flag { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px; background: var(--heat); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .who { margin-top: 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 18px 24px; border: 1px solid var(--line); border-radius: 14px; }
+  .who .label { margin: 0; }
+  .who ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; flex: 1; }
+  .who li { padding: 5px 14px; border-radius: 999px; background: var(--cloud); font-size: .88rem; font-weight: 600; }
   @media (max-width: 900px) { .top { grid-template-columns: 1fr; } }
 </style>

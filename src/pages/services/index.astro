@@ -19,9 +19,18 @@ const services = [
         </a>
       ))}
     </div>
+    <section class="who">
+      <h2>Who we serve</h2>
+      <div class="aud">
+        <div><strong>Corporates</strong><span>Market entry, operational risk and supply-chain exposure.</span></div>
+        <div><strong>Financial services & investors</strong><span>Country and political risk for portfolio and credit decisions.</span></div>
+        <div><strong>Government & public sector</strong><span>Context and foresight for policy and security planning.</span></div>
+        <div><strong>Academia & NGOs</strong><span>Data and analysis for research and programme design.</span></div>
+      </div>
+    </section>
     <div class="cta">
       <div><h2>Have a question about risk?</h2><p>Tell us what you need and we'll suggest the right approach.</p></div>
-      <a class="btn" href="/contact/">Contact us</a>
+      <a class="btn" href="/contact/">Enquire now</a>
     </div>
   </div>
 </Base>
@@ -34,6 +43,10 @@ const services = [
   .card h2 { margin: 0; font-size: 1.5rem; }
   .card p { margin: 0; color: #3a3d58; flex: 1; }
   .more { font-weight: 600; color: var(--royal); }
+  .who { margin-top: 56px; }
+  .aud { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 16px; }
+  .aud div { padding: 20px; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--royal); display: flex; flex-direction: column; gap: 4px; }
+  .aud span { color: var(--slate); font-size: .92rem; }
   .cta { margin-top: 48px; padding: 32px 36px; border-radius: 14px; background: var(--cloud); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   .cta h2 { margin: 0 0 4px; }
   .cta p { margin: 0; color: var(--slate); }

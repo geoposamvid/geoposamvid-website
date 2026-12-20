@@ -28,9 +28,10 @@
     <circle cx="524" cy="210" r="7" fill="#ffb627" />
   </svg>
   <div class="wrap in">
-    <p class="eyebrow">Market intelligence with a geopolitical lens</p>
-    <h1><span>Read the world.</span> <span class="hot">Move first.</span></h1>
-    <p class="tag">Mapping Risk <i>·</i> Enabling Strategy</p>
+    <div>
+      <h1><span>Read the world.</span> <span class="hot">Move first.</span></h1>
+      <p class="tag">Mapping Risk <i>·</i> Enabling Strategy</p>
+    </div>
     <div class="ctas">
       <a class="btn" href="/publications/">Read our research</a>
       <a class="ghost" href="/about/">About GeoPo Samvid →</a>
@@ -40,17 +41,17 @@
 </section>
 <style>
   .hero { position: relative; overflow: hidden; background: linear-gradient(110deg, #eceaf8 0%, #fff 30%, #fff 55%, #fdf3f1 100%); }
-  .art { position: absolute; right: 0; top: 0; height: 100%; width: min(60%, 720px); }
-  .in { position: relative; padding-top: 64px; padding-bottom: 72px; }
-  .eyebrow { margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--royal); }
-  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 0; }
-  h1 span { display: block; }
+  .art { position: absolute; right: 0; top: 0; height: 100%; width: min(34%, 420px); }
+  .in { position: relative; padding-top: 34px; padding-bottom: 38px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .eyebrow-unused { margin: 0 0 14px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--royal); }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 0; }
+  h1 span { display: inline; }
   .hot { background: var(--heat); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tag { margin: 18px 0 0; font-size: .85rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+  .tag { margin: 10px 0 0; font-size: .85rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
   .tag i { font-style: normal; margin: 0 8px; }
-  .ctas { display: flex; gap: 22px; align-items: center; margin-top: 28px; flex-wrap: wrap; }
+  .ctas { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; position: relative; z-index: 1; margin-right: min(26%, 300px); }
   .ghost { font-weight: 600; text-decoration: none; color: var(--night); }
   .ghost:hover { color: var(--royal); }
   .scale { height: 5px; background: var(--heat-scale); }
-  @media (max-width: 720px) { .art { width: 100%; opacity: .35; } .in { padding-top: 44px; padding-bottom: 52px; } }
+  @media (max-width: 900px) { .art { width: 100%; opacity: .3; } .ctas { margin-right: 0; } }
 </style>

@@ -24,3 +24,6 @@ Centres, publication types and regions are defined in `src/content.config.ts` (a
 
 ## Deploying
 `.github/workflows/deploy.yml` builds and uploads `dist/` to Hostinger's `public_html` on every push to `main`. It needs three repository secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
+
+## Search
+Site search is built by [Pagefind](https://pagefind.app) after each build (`npm run build`). It indexes article and page text, so new articles are searchable as soon as they are published.

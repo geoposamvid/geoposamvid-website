@@ -11,6 +11,12 @@
     <label class="sr" for="nl-email">Email address</label>
     <input id="nl-email" type="email" name="email" placeholder="you@company.com" required />
     <button class="btn" type="submit">Subscribe</button>
+    <fieldset class="topics">
+      <legend>Topics you care about</legend>
+      {['Conflict', 'Defence', 'Energy', 'AI & Cyber', 'Supply chain', 'Health security'].map((t) => (
+        <label><input type="checkbox" name="topics" value={t} /> <span>{t}</span></label>
+      ))}
+    </fieldset>
   </form>
 </section>
 <style>
@@ -19,7 +25,14 @@
   .nl h2 { margin: 4px 0; font-size: 1.8rem; }
   .nl p { margin: 0; color: #c0c0da; }
   .kicker { color: var(--saffron); }
-  form { display: flex; gap: 8px; flex-wrap: wrap; }
-  input { padding: 11px 14px; border: 1px solid #34346e; background: #0b0b2a; color: #fff; border-radius: 999px; padding-left: 18px; font: inherit; min-width: 260px; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; max-width: 520px; }
+  .topics { border: 0; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .topics legend { font-size: .75rem; color: #a9a9cc; margin-bottom: 6px; padding: 0; }
+  .topics label { cursor: pointer; }
+  .topics input { position: absolute; opacity: 0; }
+  .topics span { display: inline-block; padding: 4px 12px; border: 1px solid #34346e; border-radius: 999px; font-size: .8rem; color: #d0d0ea; }
+  .topics input:checked + span { background: var(--heat); border-color: transparent; color: #fff; }
+  .topics input:focus-visible + span { outline: 2px solid var(--saffron); }
+  input[type=email] { padding: 11px 14px; border: 1px solid #34346e; background: #0b0b2a; color: #fff; border-radius: 999px; padding-left: 18px; font: inherit; min-width: 260px; }
   input::placeholder { color: #8080a8; }
 </style>

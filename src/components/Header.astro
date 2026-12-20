@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../lib';
-import { CENTRES, PUB_TYPES } from '../content.config';
+import { CENTRES, PUB_TYPES, REGIONS } from '../content.config';
 
 type Item = { href: string; label: string; desc?: string };
 type Menu = { label: string; href: string; items?: Item[] };
@@ -10,10 +10,20 @@ const menus: Menu[] = [
     items: Object.entries(CENTRES).map(([k, c]) => ({ href: `/centres/${k}/`, label: c.name })),
   },
   {
+    label: 'Regions', href: '/regions/',
+    items: Object.entries(REGIONS).map(([k, r]) => ({ href: `/regions/${k}/`, label: r })),
+  },
+  {
     label: 'Publications', href: '/publications/',
     items: Object.values(PUB_TYPES).map((t) => ({ href: `/publications/${t.slug}/`, label: t.name, desc: t.blurb })),
   },
-  { label: 'Insights', href: '/insights/' },
+  {
+    label: 'Data & Insights', href: '/insights/',
+    items: [
+      { href: '/insights/#risk-monitor', label: 'Risk Monitor', desc: 'Live event data from our database.' },
+      { href: '/insights/#charts', label: 'Charts & Maps', desc: 'Visual briefings on key trends.' },
+    ],
+  },
   {
     label: 'Services', href: '/services/',
     items: [
@@ -22,12 +32,31 @@ const menus: Menu[] = [
       { href: '/services/risk-assessment/', label: 'Risk Assessment', desc: 'Country, sector and project risk ratings.' },
     ],
   },
-  { label: 'About', href: '/about/' },
+  {
+    label: 'About', href: '/about/',
+    items: [
+      { href: '/about/', label: 'About GeoPo Samvid', desc: 'Who we are and what we do.' },
+      { href: '/methodology/', label: 'Methodology', desc: 'How we collect, code and score events.' },
+    ],
+  },
 ];
 const path = Astro.url.pathname;
 const active = (m: Menu) => path.startsWith(m.href);
 ---
 <header class="site-header">
+  <div class="util">
+    <div class="wrap urow">
+      <span class="pos">Market intelligence with a geopolitical lens</span>
+      <div class="ulinks">
+        <form class="usearch" action="/search/" method="get" role="search">
+          <label class="sr" for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Search research" />
+          <button type="submit" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg></button>
+        </form>
+        <a href="/#newsletter">Subscribe</a>
+      </div>
+    </div>
+  </div>
   <div class="top">
     <div class="wrap bar">
       <a href="/" class="logo"><img src="/logo-dark.svg" alt={SITE.name} width="259" height="62" /></a>
@@ -69,15 +98,26 @@ const active = (m: Menu) => path.startsWith(m.href);
   <div class="stripe"></div>
 </header>
 <style>
+  .util { background: #0b0b2a; color: #a9a9cc; font-size: .78rem; }
+  .urow { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 6px; padding-bottom: 6px; }
+  .pos { letter-spacing: .04em; }
+  .ulinks { display: flex; align-items: center; gap: 18px; }
+  .ulinks a { color: #e6e6f5; text-decoration: none; font-weight: 600; }
+  .ulinks a:hover { color: var(--saffron); }
+  .usearch { display: flex; align-items: center; background: rgba(255,255,255,.08); border-radius: 999px; padding: 2px 4px 2px 12px; }
+  .usearch input { background: transparent; border: 0; color: #fff; font: inherit; width: 170px; outline: none; }
+  .usearch input::placeholder { color: #8f8fb8; }
+  .usearch button { background: none; border: 0; padding: 4px 6px; cursor: pointer; display: grid; }
+  .usearch svg { width: 15px; height: 15px; fill: none; stroke: #e6e6f5; stroke-width: 1.8; stroke-linecap: round; }
   .top { background: var(--night); }
   .bar { display: flex; align-items: center; gap: 28px; padding-top: 12px; padding-bottom: 12px; }
   .logo { flex: none; }
   .logo img { display: block; height: 56px; width: auto; }
   .stripe { height: 3px; background: var(--heat-scale); }
   .main { flex: 1; display: flex; justify-content: flex-end; }
-  .menus { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .menus { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
   .menu { position: relative; }
-  .top-link { display: flex; align-items: center; gap: 6px; padding: 10px 12px; color: #e6e6f5; text-decoration: none; font-weight: 600; font-size: .92rem; border-radius: 6px; }
+  .top-link { display: flex; align-items: center; gap: 6px; padding: 10px 10px; color: #e6e6f5; text-decoration: none; font-weight: 600; font-size: .92rem; border-radius: 6px; }
   .top-link:hover, .menu:focus-within .top-link { color: #fff; background: rgba(255, 255, 255, .08); }
   .top-link[aria-current='page'] { color: var(--saffron); }
   .chev { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; }
@@ -100,7 +140,9 @@ const active = (m: Menu) => path.startsWith(m.href);
   .group ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 10px; }
   .group li a { display: block; padding: 5px 0; font-size: .92rem; color: var(--slate); text-decoration: none; }
   .sheet .btn { margin-top: 14px; width: 100%; text-align: center; }
-  @media (max-width: 1080px) {
+  .menu:nth-last-child(-n+2) .drop { left: auto; right: 0; }
+  @media (max-width: 640px) { .pos { display: none; } .urow { justify-content: flex-end; } }
+  @media (max-width: 1180px) {
     .main, .contact { display: none; }
     .mobile { display: block; margin-left: auto; }
     .logo img { height: 46px; }

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { REGIONS } from '../../content.config';
+import { publishedArticles } from '../../lib';
+export function getStaticPaths() {
+  return Object.keys(REGIONS).map((region) => ({ params: { region } }));
+}
+const key = Astro.params.region as keyof typeof REGIONS;
+const articles = (await publishedArticles()).filter((a) => (a.data.regions as string[]).includes(key));
+const others = Object.entries(REGIONS).filter(([k]) => k !== key);
+---
+<Base title={REGIONS[key]} description={`GeoPo Samvid research on ${REGIONS[key]}.`}>
+  <div class="page-title"><div class="wrap"><span class="kicker">Region</span><h1>{REGIONS[key]}</h1></div></div>
+  <div class="wrap page">
+    {articles.length
+      ? <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
+      : <p class="empty">Research on {REGIONS[key]} is on its way.</p>}
+    <section class="section">
+      <div class="section-head"><h2>Other regions</h2><a href="/regions/">All regions →</a></div>
+      <ul class="chips">{others.map(([k, n]) => <li><a href={`/regions/${k}/`}>{n}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+<style>.page { padding: 40px 24px; } .empty { color: var(--slate); }</style>

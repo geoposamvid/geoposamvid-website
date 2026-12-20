@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { REGIONS } from '../../content.config';
+import { publishedArticles } from '../../lib';
+const articles = await publishedArticles();
+const count = (k: string) => articles.filter((a) => (a.data.regions as string[]).includes(k)).length;
+---
+<Base title="Regions" description="Browse GeoPo Samvid research by region.">
+  <div class="page-title"><div class="wrap"><span class="kicker">Regions</span><h1>Browse by region</h1><p>Our research, organised by where it matters.</p></div></div>
+  <div class="wrap page">
+    <div class="regions">
+      {Object.entries(REGIONS).map(([k, name]) => (
+        <a href={`/regions/${k}/`}><strong>{name}</strong><span class="meta">{count(k) ? `${count(k)} publication${count(k) > 1 ? 's' : ''}` : 'Coming soon'}</span></a>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding: 40px 24px; }
+  .regions { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .regions a { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; border-left: 4px solid var(--royal); }
+  .regions a:hover { box-shadow: 0 10px 24px rgba(18, 18, 58, .1); }
+  .regions strong { font-size: 1.15rem; }
+</style>

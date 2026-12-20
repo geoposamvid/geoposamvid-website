@@ -32,7 +32,7 @@ const jsonLd = {
 ---
 <Base title={d.title} description={d.summary} image={d.cover} type="article">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <article class="wrap post">
+  <article class="wrap post" data-pagefind-body>
     <header>
       <p class="crumbs"><a href={`/publications/${PUB_TYPES[d.type].slug}/`}>{PUB_TYPES[d.type].name}</a> <span>/</span> <a class="kicker" href={`/centres/${d.centre}/`}>{CENTRES[d.centre].name}</a></p>
       <h1>{d.title}</h1>
@@ -44,7 +44,7 @@ const jsonLd = {
         {` · ${readingTime(article.body)} min read`}
       </p>
       {d.regions.length > 0 && (
-        <ul class="chips regions">{d.regions.map((r) => <li><span>{REGIONS[r]}</span></li>)}</ul>
+        <ul class="chips">{d.regions.map((r) => <li><a href={`/regions/${r}/`}>{REGIONS[r]}</a></li>)}</ul>
       )}
     </header>
     {d.cover && <div class="cover-wrap"><Cover src={d.cover} alt={d.coverAlt} label={CENTRES[d.centre].name} /></div>}
@@ -80,7 +80,6 @@ const jsonLd = {
   .share { border-top: 1px solid var(--line); padding-top: 16px; max-width: 700px; }
   .share { display: flex; gap: 14px; margin-top: 32px; }
   .chips { margin-top: 12px; }
-  .regions span { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; color: var(--slate); }
   .crumbs { margin: 0 0 8px; font-size: .78rem; font-weight: 600; }
   .crumbs a:first-child { color: var(--royal); text-decoration: none; }
   .crumbs span { color: var(--line); margin: 0 4px; }

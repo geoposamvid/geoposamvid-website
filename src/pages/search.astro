@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search GeoPo Samvid research.">
+  <div class="page-title"><div class="wrap"><span class="kicker">Search</span><h1>Search our research</h1></div></div>
+  <div class="wrap page">
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <script is:inline>
+      window.addEventListener('DOMContentLoaded', () => {
+        const q = new URLSearchParams(location.search).get('q') || '';
+        const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true });
+        if (q) ui.triggerSearch(q);
+      });
+    </script>
+  </div>
+</Base>
+<style>
+  .page { padding: 40px 24px; max-width: 860px; }
+  :global(:root) { --pagefind-ui-primary: #3b3fd8; --pagefind-ui-text: #12123a; --pagefind-ui-border: #e4e3ee; --pagefind-ui-tag: #f7f6fb; --pagefind-ui-font: var(--sans); --pagefind-ui-border-radius: 10px; }
+</style>
