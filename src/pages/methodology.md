@@ -3,7 +3,7 @@ layout: ../layouts/Page.astro
 title: Methodology
 description: How GeoPo Samvid collects, codes and scores events.
 ---
-*Placeholder: PK to replace with the final methodology.*
+*WORK IN PROGRESS - COMING SOON*
 
 ## What we record
 Each event gets a type, a date, a precise location, the actors involved, its measurable impact and the sources it came from.
