@@ -11,7 +11,7 @@ cover: /uploads/01-houthi-strikes-saudi-energy.jpg
 coverAlt: "A spherical gas storage tank with red safety railings against a blue sky"
 coverCredit: "Illustrative image · Pexels"
 coverCreditUrl: "https://www.pexels.com/photo/a-large-steel-tank-with-red-stairs-and-a-blue-sky-27404517/"
-featured: true
+featured: false
 draft: false
 ---
 
