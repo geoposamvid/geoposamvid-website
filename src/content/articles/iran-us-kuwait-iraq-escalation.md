@@ -11,7 +11,7 @@ cover: /uploads/iran-us-kuwait-iraq-escalation.jpg
 coverAlt: "A military radar antenna against a clear sky"
 coverCredit: "Illustrative image · Pexels"
 coverCreditUrl: "https://www.pexels.com/photo/large-military-radar-system-against-clear-sky-38038508/"
-featured: true
+featured: false
 draft: false
 ---
 
