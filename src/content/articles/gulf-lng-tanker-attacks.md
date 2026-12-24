@@ -11,7 +11,7 @@ cover: /uploads/gulf-lng-tanker-attacks.jpg
 coverAlt: "An LNG carrier with spherical cargo tanks at anchor at sunset"
 coverCredit: "Illustrative image · Pexels"
 coverCreditUrl: "https://www.pexels.com/photo/sunset-maritime-scene-with-lng-tanker-38646168/"
-featured: true
+featured: false
 draft: false
 ---
 
