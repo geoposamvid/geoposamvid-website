@@ -11,7 +11,7 @@ cover: /uploads/01-hasina-return-bangladesh-unrest.jpg
 coverAlt: "The national flag of Bangladesh against a clear sky"
 coverCredit: "Illustrative image · Pexels"
 coverCreditUrl: "https://www.pexels.com/photo/photo-of-the-flag-of-bangladesh-11255399/"
-featured: true
+featured: false
 draft: false
 ---
 
